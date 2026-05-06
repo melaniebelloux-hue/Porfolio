@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>One payment, 300 services — Melanie Bello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=1778024644241" />
+<script defer src="site.js?v=1778024644241"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+    <a href="index.html" class="nav-brand"><img src="assets/mb-logo.png" alt="MB" class="nav-brand__mark"><span class="nav-brand__name">Melanie Bello</span></a>
+    <nav class="nav-links">
+      <a href="index.html#work">Index</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-status nav-status--plain">Case 02 / 03</div>
+    <label for="nav-toggle" class="nav-burger" aria-label="Open menu"><span class="nav-burger__bars"><span></span></span></label>
+    <label for="nav-toggle" class="nav-scrim" aria-hidden="true"></label>
+  </div>
+</header>
+
+<!-- Reading stepper -->
+<div class="read-stepper" data-screen-label="Interbanking · Stepper">
+  <div class="read-stepper__inner">
+    <div class="read-stepper__progress"></div>
+  </div>
+</div>
+
+<main class="shell">
+
+  <!-- HERO -->
+  <section class="case-hero reveal-stagger" data-screen-label="Interbanking — Hero">
+    <div class="eyebrow">— Case 02 <span class="read-time">· 7 min read</span></div>
+    <h1>One payment, <em>300 services</em></h1>
+    <p class="lede">50 utility payments used to take 40 minutes, one by one. That was the obvious problem. The hidden one took longer to find.</p>
+  </section>
+
+  <!-- META -->
+  <dl class="case-meta reveal">
+    <div>
+      <dt>Roles</dt>
+      <dd>Senior Product Designer (Lead)</dd>
+    </div>
+    <div>
+      <dt>Team</dt>
+      <dd>UI Designer (partner). Content Designer (partner).</dd>
+    </div>
+    <div>
+      <dt>Duration</dt>
+      <dd>~2 quarters</dd>
+    </div>
+    <div>
+      <dt>Format</dt>
+      <dd>B2B Payments · Web</dd>
+    </div>
+  </dl>
+
+  <!-- HERO IMAGE -->
+  <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
+    <img src="assets/ib-hero.png" alt="Interbanking · redesigned bulk payment flow · two desktop screens showing service-add panel, multi-invoice table, and save-as-favorite drawer." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+    <figcaption class="fig-caption"><span class="num">Fig 01</span><span>Redesigned bulk payment flow · service-add, multi-invoice selection, save-as-favorite.</span></figcaption>
+  </figure>
+</main>
+
+<div class="shell">
+  <div class="case-grid">
+    <aside class="case-toc">
+      <div class="case-toc__label">— Contents</div>
+      <a href="#context">Context</a>
+      <a href="#act-1">Act 1 · The wrong brief</a>
+      <a href="#act-2">Act 2 · The discovery</a>
+      <a href="#act-3">Act 3 · The dual solution</a>
+      <a href="#learnings">Learnings</a>
+    </aside>
+
+    <article class="prose">
+
+      <!-- CONTEXT -->
+      <section id="context" class="reveal">
+        <div class="meta-label" style="color:var(--accent); margin-bottom: 16px">— Context</div>
+        <p>Interbanking is Argentina's main B2B financial platform — a hub where companies consolidate all their bank accounts and operate payments, collections, investments, and more in one place. Users range from SME owners handling everything themselves to enterprise treasury teams where preparing, authorizing, and sending a payment are three separate roles, handled by three separate people.</p>
+        <p>I worked in the payments vertical. Within it, utility payments — paying recurring services like electricity, telecom, or municipal taxes — was one of the highest-revenue operations on the platform. It was also, for companies paying dozens of services per month, one of the most painful.</p>
+
+        <!-- Quick stat row -->
+        <div class="stats">
+          <div class="stats__cell">
+            <div class="v"><em>300</em></div>
+            <div class="l">Services / month for largest customer</div>
+          </div>
+          <div class="stats__cell">
+            <div class="v" style="margin: 0px 0px 0px 10px"><em>40</em> min</div>
+            <div class="l" style="margin: 10px 0px 0px 10px">Old time for 50 services</div>
+          </div>
+          <div class="stats__cell">
+            <div class="v" style="margin: 0px 0px 0px 10px">3 roles</div>
+            <div class="l" style="margin: 10px 0px 0px 10px">In enterprise authorization flow</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 1 -->
+      <section id="act-1" class="act reveal">
+        <div class="act__num">— Act 01</div>
+        <h2 class="act__title">The <em>wrong</em> brief</h2>
+
+        <div class="act-prose">
+          <h3>The request came from commercial. The solution came pre-packaged.</h3>
+          <p>A commercial lead flagged an insight: a large company with 300 monthly utility payments wasn't using Interbanking to pay them. They were using a competing platform — and the reason was simple. Loading 300 services one by one wasn't something they were willing to do. They wanted a file upload.</p>
+          <p>That was the brief: <em>build a bulk import via file.</em></p>
+          <p>Before designing anything, I started pulling on the technical thread. Interbanking's utility payment search runs through an external API with strict lookup constraints — you can't search by free text or barcode, only by specific identifier fields defined per service type. Any file parsing solution would need an algorithm robust enough to map a client's file to that structure, handle errors correctly, and not create more problems than it solved. When I raised this with the tech leads, the estimate confirmed it: <strong>high development cost, real risk of poor data quality.</strong></p>
+          <p>I went to the PO with a counter-proposal: split into two tracks. First, a manual bulk flow — let users search and add multiple services in a single session instead of repeating the full flow one by one. Faster to build, immediate value, lower risk. But before locking in either track, I wanted to talk to actual companies.</p>
+
+          <!-- Original flow diagram -->
+          <div class="figure">
+            <img src="assets/ib-original-flow.png" alt="Original flow · five labelled steps connected with arrows: Search service, Select an invoice, Save as favourite, Add to cart, Prepare payment. Every service repeats the full chain." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+            <div class="fig-caption"><span class="num">Fig 02</span><span>Original one-by-one flow · the full screen chain repeats per service. 50 services = 50 loops.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 2 -->
+      <section id="act-2" class="act reveal">
+        <div class="act__num">— Act 02</div>
+        <h2 class="act__title">The discovery that changed the <em>question</em></h2>
+
+        <div class="act-prose">
+          <h3>We went in to validate a solution. We came out with a different problem.</h3>
+          <p>We spoke with several companies — including the original one with 300 services — to understand how they actually worked, what files they had access to, and what kind of solution would genuinely reduce their effort.</p>
+
+          <p>Two things came out of those conversations.</p>
+
+          <h4>The segment split</h4>
+          <p>Large companies (300+ services) were willing to download a template, fill it in, and upload it — once. They understood the upfront effort as a one-time cost. Medium companies (around 50 services) weren't interested in managing a file at all. They preferred to do it manually, as long as they could do it in one flow instead of fifty.</p>
+          <p>That confirmed the dual-track approach: two different solutions for two different segments, complementary not competing.</p>
+
+          <h4>The insight nobody expected</h4>
+          <p>During the conversations, we discovered that <em>most users didn't know that saving a service as a favourite meant it would appear automatically on their payment calendar every month.</em> They thought they had to search for and load every service from scratch, every single month.</p>
+          <p>For a company paying 300 services, that wasn't just a usability problem — it was the reason they hadn't adopted Interbanking in the first place. They were mentally pricing in a 300-service manual load every month. When we explained that the load happened once and the calendar handled the rest, the reaction was immediate: <em>"If that's how it works, I'll fill in your template right now."</em></p>
+          <p><strong>The feature that unlocked adoption already existed. Nobody knew it was there.</strong></p>
+
+          <!-- Two-segment split -->
+          <div class="figure">
+            <div class="ab">
+              <div class="ab__card">
+                <div class="meta-label">Segment A</div>
+                <div class="name" style="margin-top:12px"><em>Large</em> companies (300+)</div>
+                <div class="why" style="margin-top: 16px">Willing to download a template, fill it in, upload — <strong>once</strong>. Treats upfront effort as a one-time cost.</div>
+                <div class="verdict" style="margin-top: 20px;color: var(--mahogany)">→ File upload (Phase 2)</div>
+              </div>
+              <div class="ab__card">
+                <div class="meta-label">Segment B</div>
+                <div class="name" style="margin-top:12px"><em>Medium</em> companies (~50)</div>
+                <div class="why" style="margin-top: 16px">Not interested in managing a file. Prefers manual loading — <strong>but in one flow, not fifty</strong>.</div>
+                <div class="verdict" style="margin-top: 20px;color: var(--mahogany)">→ Manual bulk (Phase 1)</div>
+              </div>
+            </div>
+            <div class="fig-caption"><span class="num">Fig 03</span><span>Discovery insight · two segments, two solutions, complementary.</span></div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+
+<!-- Insight quote -->
+<section class="sec-tobacco reveal" style="padding: clamp(80px, 10vw, 140px) 0;">
+  <div class="shell">
+    <div class="two-col">
+      <div class="eyebrow" style="color: rgba(243,238,226,0.7)">— Hidden value</div>
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(34px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.018em; max-width: 22ch; color: var(--paper);">
+        The feature that unlocked adoption <em style="color:var(--ink)">already existed.</em> Nobody knew it was there.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <div class="case-grid">
+    <aside class="case-toc" aria-hidden="true"></aside>
+
+    <article class="prose">
+
+      <!-- ACT 3 -->
+      <section id="act-3" class="act reveal">
+        <div class="act__num">— Act 03</div>
+        <h2 class="act__title">The <em>dual</em> solution</h2>
+
+        <div class="act-prose">
+          <h3>Manual bulk first. Favourites visibility everywhere.</h3>
+
+          <h4>Manual bulk flow</h4>
+          <p>The core change was letting users search and add multiple services — across multiple companies — in a single session. Instead of repeating the full flow fifty times, a user could build a complete payment batch, select invoices across all loaded services, and prepare the payment in one go.</p>
+          <p>The complexity was in the details: how favouriting logic worked when multiple invoices were selected at once, how the review table communicated what was selected, and how to handle the authorization flow downstream — where in enterprise companies, preparing, authorizing, and sending are separate roles with separate permissions.</p>
+          <p>We ran usability tests focused on flow comprehension, the multi-service summary, and the updated favouriting logic. Edge cases around the review step were caught and resolved before handoff.</p>
+
+          <!-- KLM analysis -->
+          <div class="figure">
+            <div class="klm">
+              <div class="klm__col">
+                <h4>— Before · One-by-one</h4>
+                <div class="big">~40 min</div>
+                <div class="unit">For 50 services</div>
+                <div class="steps">Search × 50<br/>Add identifier × 50<br/>Retrieve invoice × 50<br/>Prepare × 50</div>
+              </div>
+              <div class="klm__col">
+                <h4>— After · Bulk flow</h4>
+                <div class="big"><em style="color: rgb(255, 255, 255)">&lt; 5 min</em></div>
+                <div class="unit">For 50 services · scales to 300</div>
+                <div class="steps">Search batch · Select invoices across services<br/>Single review · Single prepare</div>
+              </div>
+            </div>
+            <div class="fig-caption"><span class="num">Fig 04</span><span>KLM analysis · cognitive walkthrough estimating task completion.</span></div>
+          </div>
+
+          <p>To demonstrate impact before the feature reached full production, I applied <strong>KLM analysis</strong> — a cognitive walkthrough method that estimates task completion time based on individual interaction steps. Modelling the old flow against the new one for a 50-service payment batch: <em>from approximately 40 minutes of repetitive one-by-one operations to under 5 minutes in the redesigned bulk flow.</em> The analysis became a reusable methodology reference shared across other verticals in the platform.</p>
+
+          <!-- Bulk flow mockups -->
+          <div class="figure">
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px;">
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-multi-service-search.png" alt="Multi-service search · web · empresa picker open with Edenor, Metrogas, Telecom, Edesur, Personal." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 1 · Searching for services across companies.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-add-multiple.png" alt="Adding multiple services in the same screen · empresa form on the left, services-added panel on the right with Edenor and Metrogas grouped, inline error state." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 2 · Adding more than one service in the same screen.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-invoice-selection.png" alt="Invoice selection · cross-service batch · Edenor expanded with two invoices selected, Metrogas collapsed, total summary header." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 3 · Reviewing invoices from multiple services side by side.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-saving-favourite.png" alt="Saving as favourite · drawer overlay on the right with name field and 3 included services (Personal, Telecom, Edenor) listed with their identifiers; informational note about automatic invoice lookup next month." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 4 · Saving invoices from different services together as a favourite.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h4>Favourites visibility initiative</h4>
+          <p>The discovery about "save as favourite" became a separate workstream. We designed educational wizards and contextual messages to surface the feature for new users — explaining clearly that loading a service once saves it for future months. These were implemented in both the payments sub-home and the main Interbanking dashboard, targeted at users who hadn't yet engaged with the feature. The initiative drove more traffic to the payments vertical.</p>
+          <p>A file upload option using a downloadable template is also in progress for large-company use cases.</p>
+
+          <div class="figure">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px 16px;">
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-educational-wizard.png" alt="Educational wizard · 'Guarda tus facturas' tooltip pointing to Guardar como favorito button on the invoice selection screen, explaining how saving makes invoices appear automatically next month." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Educational wizard · in-flow tooltip on the invoice selection screen, surfacing what "Guardar como favorito" actually does for next month.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/ib-contextual-message.png" alt="Contextual message · 'Tus facturas favoritas' tooltip on the Pagos sub-home, pointing to the next-due-dates table and explaining how favourited invoices auto-appear in the calendar." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Contextual message · on the Pagos sub-home, the upcoming-dues table makes the payoff of saving favourites visible at a glance.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h3>The result</h3>
+          <div class="result">50 services: 40 min → <em style="color: rgb(255, 255, 255)">&lt; 5 min</em></div>
+          <p>At 300 services, the reduction compounds further. The manual bulk flow is in production. Because the platform is mid-migration to a new architecture, rollout is currently limited to users on the updated version — full adoption metrics will consolidate as the migration completes. The expected impact is direct: utility payments are one of the highest-revenue operations on the platform. <em>Reducing friction at this scale drives adoption, and adoption drives revenue.</em></p>
+        </div>
+      </section>
+
+      <!-- LEARNINGS -->
+      <section id="learnings" class="act reveal">
+        <div class="act__num">— Closing</div>
+        <h2 class="act__title">What I <em>learned</em></h2>
+
+        <div class="act-prose">
+          <h4>Questioning the solution before building it is part of the design work.</h4>
+          <p>The brief said "file upload." The constraints said the algorithm would be brittle and high-risk. The research said most users didn't need it — they needed something simpler. <em>Delivering the brief as received would have taken longer and solved less.</em></p>
+
+          <h4>Hidden value is still value — it just needs to be visible.</h4>
+          <p>The most impactful discovery in this project wasn't something we designed. It was a feature that already existed, working correctly, completely unknown to the users who needed it most. Sometimes the right research question isn't <em>"what should we build?"</em> — it's <em>"what do users not know we already built?"</em></p>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+
+<!-- Closing pull quote -->
+<section class="sec-cream reveal" style="padding: clamp(60px, 8vw, 120px) 0;">
+  <div class="shell">
+    <div class="two-col">
+      <div class="eyebrow">— Closing line</div>
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.022em; max-width: 22ch;">
+        Questioning the solution before building it saved <span style="color: var(--accent)">six months</span> of the wrong work.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT CASE -->
+<div class="shell">
+  <a href="case-greyta.html" class="next-case">
+    <div class="eyebrow">— Next case · 03 / 03</div>
+    <h3>The pieces that <em>didn't sell</em></h3>
+    <div class="arrow">Continue →</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="shell footer-inner">
+    <div class="two-col">
+      <div class="eyebrow">— Contact</div>
+      <div>
+        <h2 class="display footer-headline">Looking for the next
+  complex problem.</h2>
+        <p class="body-lg footer-sub" style="margin-top:24px">
+          Open to senior product design roles, freelance projects, and converastions worth having.
+        </p>
+        <div style="margin-top:40px">
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>© Melanie Bello — 2026</div>
+      <div style="display:flex;gap:24px">
+        <a href="https://www.linkedin.com/in/melaniebello/" target="_blank" rel="noopener" class="link-arrow">LinkedIn ↗</a>
+        <a href="assets/Melanie_Bello_CV.pdf" target="_blank" rel="noopener" download class="link-arrow">Read.cv ↗</a>
+        <a href="mailto:melanie.bello.ux@gmail.com" class="link-arrow">Email ↗</a>
+      </div>
+      <div>Buenos Aires · GMT-3</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tocLinks = document.querySelectorAll('.case-toc a[href^="#"]');
+  const sections = [...tocLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const tocIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  sections.forEach(s => tocIO.observe(s));
+</script>
+
+</body>
+</html>
