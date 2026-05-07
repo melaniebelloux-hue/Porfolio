@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Designing inside someone else's system — Melanie Bello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=1778024644241" />
+<script defer src="site.js?v=1778024644241"></script>
+<style>
+  /* Case-specific: WCAG audit table */
+  .wcag-table {
+    margin-top: 32px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .wcag-table__row {
+    display: grid;
+    grid-template-columns: 64px 1.6fr 1fr 80px;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .wcag-table__row:last-child { border-bottom: 0; }
+  .wcag-table__row.wcag-table__head {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    border-bottom: 1px solid var(--ink);
+  }
+  .wcag-table__sc { color: var(--mute); }
+  .wcag-table__issue { font-family: var(--sans); font-size: 14px; color: var(--ink); line-height: 1.45; }
+  .wcag-table__fail { color: var(--accent); }
+  .wcag-table__sev {
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .wcag-table__sev--crit { color: var(--accent); }
+  .wcag-table__sev--high { color: var(--ink); }
+  @media (max-width: 720px) {
+    .wcag-table__row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+    .wcag-table__head { display: none; }
+    .wcag-table__sev { text-align: left; }
+  }
+
+  /* John's journey — broken-navigation walkthrough */
+  .journey {
+    margin-top: 36px;
+    padding: clamp(28px, 4vw, 48px);
+    background: var(--bg-2);
+    border-radius: 4px;
+  }
+  .journey__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: baseline;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .journey__name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 380;
+    letter-spacing: -0.012em;
+  }
+  .journey__role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .journey__steps {
+    margin-top: 24px;
+    display: grid;
+    gap: 18px;
+  }
+  .journey__step {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .journey__step .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--mute);
+    padding-top: 4px;
+  }
+  .journey__step .what {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .journey__step .what em { font-style: italic; }
+  .journey__step .verdict {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 6px;
+  }
+  .journey__step.ok .verdict { color: var(--mute); }
+  @media (max-width: 720px) {
+    .journey__step { grid-template-columns: 28px 1fr; }
+    .journey__step .verdict { grid-column: 2; padding-top: 0; }
+  }
+
+  /* Audit count tile (used in act 01 closing) */
+  .audit-count {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(20px, 4vw, 56px);
+    padding: 28px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .audit-count .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(72px, 10vw, 144px);
+    font-weight: 380;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .audit-count .copy { font-size: 16px; line-height: 1.55; max-width: 40ch; }
+  .audit-count .copy strong { color: var(--ink); }
+  .audit-count .copy .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Component-spec strip */
+  .spec-strip {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .spec-strip__cell {
+    padding: 20px;
+    border-right: 1px solid var(--rule);
+  }
+  .spec-strip__cell:last-child { border-right: 0; }
+  .spec-strip__cell .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .spec-strip__cell .v {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 380;
+    margin-top: 8px;
+    letter-spacing: -0.01em;
+  }
+  .spec-strip__cell .v em { font-style: italic; color: var(--accent); }
+  @media (max-width: 720px) {
+    .spec-strip { grid-template-columns: 1fr 1fr; }
+    .spec-strip__cell { border-bottom: 1px solid var(--rule); }
+    .spec-strip__cell:nth-child(2) { border-right: 0; }
+    .spec-strip__cell:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+
+  /* Final result metrics — inverted-ish stats */
+  .result-metrics {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .result-metrics__cell {
+    padding: 28px 20px 28px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .result-metrics__cell:last-child { border-right: 0; }
+  .result-metrics__cell .v {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 380;
+    line-height: 1;
+    letter-spacing: -0.012em;
+  }
+  .result-metrics__cell .v em { font-style: italic; color: var(--accent); }
+  .result-metrics__cell .l {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mute);
+    line-height: 1.4;
+  }
+  @media (max-width: 720px) {
+    .result-metrics { grid-template-columns: 1fr 1fr; }
+    .result-metrics__cell { border-bottom: 1px solid var(--rule); padding-left: 16px; }
+    .result-metrics__cell:nth-child(2) { border-right: 0; }
+    .result-metrics__cell:nth-last-child(-n+2) { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="shell nav-inner">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+    <a href="index.html" class="nav-brand"><img src="assets/mb-logo.png" alt="MB" class="nav-brand__mark"><span class="nav-brand__name">Melanie Bello</span></a>
+    <nav class="nav-links">
+      <a href="index.html#work">Index</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-status nav-status--plain">Case 03 / 04</div>
+    <label for="nav-toggle" class="nav-burger" aria-label="Open menu"><span class="nav-burger__bars"><span></span></span></label>
+    <label for="nav-toggle" class="nav-scrim" aria-hidden="true"></label>
+  </div>
+</header>
+
+<!-- Reading stepper -->
+<div class="read-stepper" data-screen-label="Passport · Stepper">
+  <div class="read-stepper__inner">
+    <div class="read-stepper__progress"></div>
+  </div>
+</div>
+
+<main class="shell">
+
+  <!-- HERO -->
+  <section class="case-hero reveal-stagger" data-screen-label="Passport — Hero">
+    <div class="eyebrow">— Case 04 <span class="read-time">· 6 min read</span></div>
+    <h1>Designing inside someone <em>else's</em> system</h1>
+    <p class="lede">A private community platform for Fortune 500 climate signatories — built on vendor software we didn't control, for a client that expected Amazon-level polish.</p>
+  </section>
+
+  <!-- META -->
+  <dl class="case-meta reveal">
+    <div>
+      <dt>Roles</dt>
+      <dd>Product Designer (team of 2 + lead)</dd>
+    </div>
+    <div>
+      <dt>Team</dt>
+      <dd>MediaMonks · Teleion · Axero · TCP / Amazon</dd>
+    </div>
+    <div>
+      <dt>Year</dt>
+      <dd>2023</dd>
+    </div>
+    <div>
+      <dt>Format</dt>
+      <dd>Web platform · Enterprise B2B</dd>
+    </div>
+  </dl>
+
+  <!-- HERO IMAGE -->
+  <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
+    <img src="assets/passport-final-homepage.png" alt="Passport · TCP private community homepage in production · 1920 desktop layout with the redesigned navigation, hero, and content modules." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+    <figcaption class="fig-caption"><span class="num">Fig 01</span><span>Passport homepage in production · post-launch, with the navigation and accessibility fixes that shipped.</span></figcaption>
+  </figure>
+</main>
+
+<div class="shell">
+  <div class="case-grid">
+    <aside class="case-toc">
+      <div class="case-toc__label">— Contents</div>
+      <a href="#context">Context</a>
+      <a href="#act-1">Act 1 · The audit</a>
+      <a href="#act-2">Act 2 · What navigation revealed</a>
+      <a href="#act-3">Act 3 · Designing within constraints</a>
+      <a href="#result">The result</a>
+      <a href="#learnings">Learnings</a>
+    </aside>
+
+    <article class="prose">
+
+      <!-- CONTEXT -->
+      <section id="context" class="reveal">
+        <div class="meta-label" style="color:var(--accent); margin-bottom: 16px">— Context</div>
+        <p>The Climate Pledge is an Amazon-led initiative asking large companies to commit to net-zero carbon by 2040 — ten years ahead of the Paris Agreement. <strong>Passport</strong> was TCP's private community platform for those signatories: a space to interact, share progress, and collaborate on joint climate action.</p>
+        <p>The platform ran on Axero — a third-party enterprise social tool we inherited, not chose. Our job was to make it feel like TCP built it themselves, while working within what the system would allow.</p>
+
+        <!-- Quick stat row -->
+        <div class="stats">
+          <div class="stats__cell">
+            <div class="v"><em>417</em></div>
+            <div class="l">Signatories on the platform</div>
+          </div>
+          <div class="stats__cell">
+            <div class="v" style="margin: 0px 0px 0px 10px"><em>902</em></div>
+            <div class="l" style="margin: 10px 0px 0px 10px">Total users</div>
+          </div>
+          <div class="stats__cell">
+            <div class="v" style="margin: 0px 0px 0px 10px"><em>29</em></div>
+            <div class="l" style="margin: 10px 0px 0px 10px">Avg connections per user</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 1 -->
+      <section id="act-1" class="act reveal">
+        <div class="act__num">— Act 01</div>
+        <h2 class="act__title">Before designing anything, we audited what was <em>broken</em></h2>
+
+        <div class="act-prose">
+          <h3>The platform was live but underperforming. We didn't touch a single screen until we knew exactly what was wrong.</h3>
+          <p>Before any new design, we ran a full accessibility audit against <strong>WCAG 2.2 AA</strong> across two production templates — mapping every issue by severity and WCAG criterion.</p>
+
+          <!-- Audit overview image -->
+          <div class="figure">
+            <img src="assets/passport-accessibility-audit.png" alt="Full accessibility audit · two production screens annotated with 16 WCAG 2.2 AA issues — each labelled with its conformity criterion, severity, and concrete fix recommendation." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <div class="fig-caption"><span class="num">Fig 02</span><span>WCAG 2.2 audit.</span></div>
+          </div>
+
+
+
+          <p style="margin-top: 28px">Each issue had a specific conformity criterion, a severity level, and a concrete fix recommendation. That document became the baseline for every conversation with Teleion: not <em>"there are accessibility problems"</em> but <em>"SC 1.4.3 fails here, the fix is this, it needs to resolve before we design on top of it."</em></p>
+
+          <p>In the US, WCAG compliance carries legal liability under the ADA. For an Amazon initiative, zero tolerance wasn't a preference — it was a requirement. So we integrated accessibility analysis into the workflow from that point on: every new component went through contrast checks, focus state review, screen reader label verification, and keyboard navigability before handoff. <strong>Not as a final check — as part of the design.</strong></p>
+
+          <div class="audit-count">
+            <div class="num">16</div>
+            <div class="copy">
+              <span class="label">— Issues mapped before design started</span>
+              <strong>Some critical — blocking users with assistive technology entirely.</strong> Each one resolved before any new screen was drawn on top of it.
+            </div>
+          </div>
+
+          <p style="margin-top: 32px">We ran the same audit methodology on the navigation — mapping the full sitemap to identify where the structure was failing users.</p>
+
+          <div class="figure">
+            <img src="assets/passport-sitemap-audit.png" alt="Sitemap audit in Figma · the full Passport architecture with magenta annotation nodes distributed across nodes that fail navigation, hierarchy, or wayfinding heuristics." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <div class="fig-caption"><span class="num">Fig 03</span><span>Sitemap audit · the platform's full architecture with annotated failures across navigation, hierarchy, and wayfinding.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 2 -->
+      <section id="act-2" class="act reveal">
+        <div class="act__num">— Act 02</div>
+        <h2 class="act__title">What the navigation audit <em>revealed</em></h2>
+
+        <div class="act-prose">
+          <h3>Three structural problems ran through the entire platform.</h3>
+
+          <h4>No hierarchy.</h4>
+          <p>The homepage used a left navigation that competed with the primary nav, hiding content instead of surfacing it. Important sections weren't visible at first glance.</p>
+
+          <h4>No orientation.</h4>
+          <p>Active states never updated as users moved through sections. Breadcrumbs existed but were broken — linking to wrong pages, showing incorrect paths, or leading to dead ends with no way back.</p>
+
+          <h4>No consistent user paths.</h4>
+          <p>Cross-linking produced unexpected results. Search returned results without context for where they lived in the site.</p>
+
+          <p>To make the problem concrete for TCP, we mapped a user journey. <em>John</em>, a sustainability manager at Cabify, arrives looking for decarbonization content.</p>
+
+          <div class="figure">
+            <img src="assets/passport-john-meet.png" alt="Meet John · sustainability manager at Cabify · persona introduction with three goals on Passport: stay informed about emerging tech, discover best practices, collaborate towards decarbonization." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+          </div>
+
+          <div class="figure">
+            <img src="assets/passport-john-journey-1.png" alt="John's first attempt · annotated walkthrough of homepage → search → search results, with navigation issues, user thoughts, and dead ends labelled per screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+          </div>
+
+          <div class="figure">
+            <img src="assets/passport-john-journey-2.png" alt="John's second attempt · annotated walkthrough of forums → value chain decarbonization → activating SME suppliers, with breadcrumb failures, left-nav inconsistency, and missing footer surfaced across each screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+          </div>
+
+          <p style="margin-top: 32px">The behavioral data confirmed it. The most-used actions were <em>login</em>, <em>view</em>, and <em>update profile</em> — passive behaviors. <em>Start a discussion</em>, <em>explore forums</em>, <em>post content</em>: barely used. <strong>The navigation was actively suppressing the community behaviors the platform existed to create.</strong></p>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+
+<!-- Insight quote -->
+<section class="sec-tobacco reveal" style="padding: clamp(80px, 10vw, 140px) 0;">
+  <div class="shell">
+    <div class="two-col">
+      <div class="eyebrow" style="color: rgba(243,238,226,0.7)">— Working method</div>
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(34px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.018em; max-width: 24ch; color: var(--paper);">
+        Before exploring any solution, the first question was always: <em style="color:var(--ink)">can this actually be built inside this system?</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <div class="case-grid">
+    <aside class="case-toc" aria-hidden="true"></aside>
+
+    <article class="prose">
+
+      <!-- ACT 3 -->
+      <section id="act-3" class="act reveal">
+        <div class="act__num">— Act 03</div>
+        <h2 class="act__title">Designing within <em>constraints</em></h2>
+
+        <div class="act-prose">
+          <h3>A two-layer working process — async on the technical reality, fortnightly on the strategic one.</h3>
+
+          <h4>Asynchronous</h4>
+          <p>Continuous audits submitted to Teleion. Each item came back as <em>yes</em>, <em>no</em>, or <em>partial</em> — possible with workarounds, possible with custom dev, or hardcoded and untouchable.</p>
+
+          <h4>Fortnightly</h4>
+          <p>A meeting with all four parties — MediaMonks, Teleion, Axero, TCP — to make constraints visible to the client. If something couldn't be done, Amazon needed to know so they could decide whether to push the vendor or accept the limitation.</p>
+
+          <h4>The navigation restructure</h4>
+          <p>We reorganized the primary nav into <strong>six sections</strong> with explicit hierarchy, content mapping, and redirect logic. Subtractive design where it mattered: breadcrumbs were removed entirely. They weren't working and Axero's constraints made them unreliable to fix. We designed the hierarchy to be clear enough that users didn't need them.</p>
+
+          <div class="figure">
+            <img src="assets/passport-primary-nav.png" alt="Primary navigation proposal · six pillar sections documented with hierarchy, content mapping, and redirect logic for the restructured Passport site." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <div class="fig-caption"><span class="num">Fig 07</span><span>Primary navigation proposal · six pillars, with hierarchy and redirect logic documented per section.</span></div>
+          </div>
+
+          <p>The <em>secondary</em> navigation was designed in two role states — admin and non-admin — because the platform needed to surface different actions for each without adding navigation complexity.</p>
+
+          <div class="figure">
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px;">
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/passport-secondary-nav-admin.png" alt="Secondary navigation · admin state · expanded actions surfaced for community moderators and TCP staff." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Admin state · with moderation, posting, and TCP-only actions surfaced.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/passport-secondary-nav-nonadmin.png" alt="Secondary navigation · non-admin state · simplified set of actions for regular signatory users." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Non-admin state · same structure, only the actions a signatory user can take.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h4>Component documentation</h4>
+          <p>The same principle of precision applied to handoff. With three external teams involved, any ambiguity became an incorrect implementation that took weeks to correct. Every component delivered to Teleion included the full spec — description, elements, behaviors per breakpoint, motion references, and all states and variants for desktop and mobile.</p>
+
+          <div class="figure">
+            <img src="assets/passport-component-description.png" alt="C-43 Latest Stories · Specs page · description, admin permissions, variants & states list, and behavior copy per variant for both desktop and mobile/tablet." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <div class="fig-caption"><span class="num">Fig 09</span><span>Description &amp; behavior · variants, states, and per-breakpoint rules documented for the Latest Stories component.</span></div>
+          </div>
+
+          <div class="figure">
+            <img src="assets/passport-component-elements.png" alt="C-43 Latest Stories · Elements table · numbered list of every element in the component (Title, Subtitle, Secondary CTA, Card, Arrows, Progress Bar) with mandatory toggle, description, and spec links." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <div class="fig-caption"><span class="num">Fig 10</span><span>Elements · every element catalogued with mandatory flags, descriptions, and links to atomic specs.</span></div>
+          </div>
+
+          <div class="figure">
+            <img src="assets/passport-component-interactions.png" alt="C-43 Latest Stories · Motion references · hover state behavior for the desktop card, with duration and easing values, plus the 'Get the stories that matter' frame in its expanded layout." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <div class="fig-caption"><span class="num">Fig 11</span><span>Motion references · hover state described step-by-step, with duration (800ms) and easing (0.6, 0, 0.2, 1) specified.</span></div>
+          </div>
+
+          <p style="margin-top: 28px">The level of specificity wasn't overhead — it was the only way to get consistent results from external teams with no context on TCP's standards.</p>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section id="result" class="act reveal">
+        <div class="act__num">— Result</div>
+        <h2 class="act__title">What <em>shipped</em></h2>
+
+        <div class="act-prose">
+          <p>Passport launched in <strong>May 2023</strong>. The full navigation restructure required custom Axero development and moved to the roadmap as a phased implementation. What shipped was the set of improvements possible within the system: <em>active navigation states that correctly reflected where users were, footer present across all pages, TCP brand identity consistently applied, and accessibility issues resolved before go-live.</em></p>
+
+          <div class="figure">
+            <div style="display:grid; grid-template-columns: 1fr; gap: 16px;">
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/passport-final-discover.png" alt="Passport · Discover page in production · 1920 desktop layout with content cards, filters, and the redesigned navigation applied." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Discover · content surface with the redesigned navigation, accessible contrast, and consistent TCP brand applied.</figcaption>
+              </figure>
+              <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
+                <img src="assets/passport-final-subspace.png" alt="Passport · sub-space page in production · long 1920 desktop layout with content modules, breadcrumb-free hierarchy, and footer present." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+                <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Sub-space · hierarchy clear enough that breadcrumbs aren't needed; footer present on every template.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h4>Launch metrics</h4>
+          <div class="result-metrics">
+            <div class="result-metrics__cell">
+              <div class="v"><em>417</em></div>
+              <div class="l">Signatories on the platform</div>
+            </div>
+            <div class="result-metrics__cell">
+              <div class="v"><em>45.56%</em></div>
+              <div class="l">Active in the first month</div>
+            </div>
+            <div class="result-metrics__cell">
+              <div class="v"><em>97.4%</em></div>
+              <div class="l">Organic connections</div>
+            </div>
+            <div class="result-metrics__cell">
+              <div class="v"><em>1.9 days</em></div>
+              <div class="l">Avg support response time</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LEARNINGS -->
+      <section id="learnings" class="act reveal">
+        <div class="act__num">— Closing</div>
+        <h2 class="act__title">What I <em>learned</em></h2>
+
+        <div class="act-prose">
+          <h4>Accessibility is a design constraint, not a QA step.</h4>
+          <p>Running WCAG analysis before designing — not after — meant compliance was structural. <em>When legal stakes are real, retrofitting isn't an option.</em></p>
+
+          <h4>Documentation is design when you don't control implementation.</h4>
+          <p>The level of specificity required wasn't overhead — it was the only way to get consistent results from external teams with no context on TCP's standards.</p>
+
+          <h4>Sometimes the right call is to remove, not fix.</h4>
+          <p>Breadcrumbs that misdirect users are worse than no breadcrumbs. <em>Designing clearly enough that orientation cues become unnecessary is a harder problem than patching what's broken.</em></p>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+
+<!-- Closing pull quote -->
+<section class="sec-cream reveal" style="padding: clamp(60px, 8vw, 120px) 0;">
+  <div class="shell">
+    <div class="two-col">
+      <div class="eyebrow">— Closing line</div>
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.022em; max-width: 22ch;">
+        Designing inside someone else's system means making the constraints <span style="color: var(--accent)">part of the brief.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT CASE -->
+<div class="shell">
+  <a href="case-greyta.html" class="next-case">
+    <div class="eyebrow">— Next case · 04 / 04</div>
+    <h3>The pieces that <em>didn't sell</em></h3>
+    <div class="arrow">Continue →</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="shell footer-inner">
+    <div class="two-col">
+      <div class="eyebrow">— Contact</div>
+      <div>
+        <h2 class="display footer-headline">Looking for the next
+  complex problem.</h2>
+        <p class="body-lg footer-sub" style="margin-top:24px">
+          Open to senior product design roles, freelance projects, and conversations worth having.
+        </p>
+        <div style="margin-top:40px">
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>© Melanie Bello — 2026</div>
+      <div style="display:flex;gap:24px">
+        <a href="https://www.linkedin.com/in/melaniebello/" target="_blank" rel="noopener" class="link-arrow">LinkedIn ↗</a>
+        <a href="assets/Melanie_Bello_CV.pdf" target="_blank" rel="noopener" download class="link-arrow">Read.cv ↗</a>
+        <a href="mailto:melanie.bello.ux@gmail.com" class="link-arrow">Email ↗</a>
+      </div>
+      <div>Buenos Aires · GMT-3</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tocLinks = document.querySelectorAll('.case-toc a[href^="#"]');
+  const sections = [...tocLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const tocIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  sections.forEach(s => tocIO.observe(s));
+</script>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+<script>
+  (function(){
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbClose = document.getElementById('lightboxClose');
+    const figs = document.querySelectorAll('.figure img');
+    function open(src, alt){
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close(){
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      // clear src after transition to free memory
+      setTimeout(() => { if(!lb.classList.contains('open')) lbImg.src=''; }, 300);
+    }
+    figs.forEach(img => {
+      img.addEventListener('click', () => open(img.currentSrc || img.src, img.alt));
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    lbClose.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) close();
+    });
+  })();
+</script>
+
+</body>
+</html>

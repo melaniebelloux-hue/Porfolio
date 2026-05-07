@@ -75,59 +75,7 @@
     setTimeout(() => { window.location.href = href; }, 580);
   });
 
-  // ---- Tweaks panel ----
-  const TWEAK_KEY = 'mb_tweaks_v1';
-  const defaults = { theme: 'warm', crimson: 'on' };
-  let state;
-  try { state = Object.assign({}, defaults, JSON.parse(localStorage.getItem(TWEAK_KEY) || '{}')); }
-  catch (_) { state = Object.assign({}, defaults); }
-
-  function applyTweaks() {
-    document.body.classList.remove('theme-warm', 'theme-ink', 'theme-quiet');
-    document.body.classList.add('theme-' + state.theme);
-    document.body.classList.toggle('no-crimson', state.crimson === 'off');
-    localStorage.setItem(TWEAK_KEY, JSON.stringify(state));
-    document.querySelectorAll('.tweaks__seg').forEach(seg => {
-      const key = seg.getAttribute('data-key');
-      seg.querySelectorAll('button').forEach(b => {
-        b.classList.toggle('on', b.getAttribute('data-val') === state[key]);
-      });
-    });
-  }
-
-  const t = document.createElement('div');
-  t.className = 'tweaks';
-  t.innerHTML = `
-    <button class="tweaks__btn" data-toggle>✺ Tweaks</button>
-    <div class="tweaks__panel">
-      <div class="tweaks__row">
-        <div class="lbl">Palette</div>
-        <div class="tweaks__seg" data-key="theme">
-          <button data-val="warm">Warm</button>
-          <button data-val="ink">Ink</button>
-          <button data-val="quiet">Quiet</button>
-        </div>
-      </div>
-      <div class="tweaks__row">
-        <div class="lbl">Crimson accent</div>
-        <div class="tweaks__seg" data-key="crimson" style="grid-template-columns:1fr 1fr">
-          <button data-val="on">On</button>
-          <button data-val="off">Off</button>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(t);
-  t.querySelector('[data-toggle]').addEventListener('click', () => t.classList.toggle('open'));
-  t.querySelectorAll('.tweaks__seg').forEach(seg => {
-    seg.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-val]');
-      if (!b) return;
-      state[seg.getAttribute('data-key')] = b.getAttribute('data-val');
-      applyTweaks();
-    });
-  });
-  applyTweaks();
+  // ---- Tweaks panel removed ----
 
   // ---- Reading stepper (case studies) ----
   const stepper = document.querySelector('.read-stepper');
