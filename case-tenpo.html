@@ -4,13 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The credit card people couldn't afford — Melanie Bello</title>
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css?v=1778024644241" />
 <script defer src="site.js?v=1778024644241"></script>
 </head>
-<body>
+<body class="case-page">
 
 <header class="nav">
   <div class="shell nav-inner">
@@ -43,7 +46,6 @@
     <h1>The credit card people <em>couldn't afford</em></h1>
     <p class="lede">A 3% conversion rate told us users didn't understand the product. Research told us they couldn't afford it.</p>
   </section>
-
   <!-- META -->
   <dl class="case-meta reveal">
     <div>
@@ -64,9 +66,28 @@
     </div>
   </dl>
 
+  <!-- TL;DR -->
+  <section class="tldr-block reveal" aria-labelledby="tldr-heading-tenpo">
+    <h2 class="tldr-heading" id="tldr-heading-tenpo">TL;DR</h2>
+    <dl class="tldr">
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Problem</dt>
+      <dd class="tldr__body">Tenpo's secured credit card launched in Chile at <em>3% onboarding completion</em>. The deposit step was the wall.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Decision</dt>
+      <dd class="tldr__body">Held the unpopular position for months: the blocker wasn't comprehension, it was <em>liquidity</em>. Eventually redesigned the product model itself.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Outcome</dt>
+      <dd class="tldr__body">3% → 7% with copy and framing. 7% → 12% with a new model. <em>4× from baseline</em>.</dd>
+    </div>
+  </dl>
+  </section>
+
   <!-- HERO IMAGE -->
   <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
-    <img src="assets/tenpo-img-01.png" alt="Tarjeta Control · 3 final product mockups" style="width:100%;height:auto;display:block;border-radius:8px">
+    <img src="assets/tenpo-img-01.jpg" alt="Tarjeta Control · 3 final product mockups" style="width:100%;height:auto;display:block;border-radius:8px">
   </figure>
 </main>
 
@@ -146,13 +167,13 @@
               <div class="ab__card bad">
                 <div class="meta-label">Original</div>
                 <div class="name" style="margin-top:12px"><em>Tarjeta con garantía</em></div>
-                <div class="verdict" style="color: rgb(255, 0, 0)">Didn't communicate</div>
+                <div class="verdict" style="color: var(--accent)">Didn't communicate</div>
                 <div class="why">"Garantía" didn't connect to a concrete action. Users couldn't picture what they were being asked to do.</div>
               </div>
               <div class="ab__card good">
                 <div class="meta-label">Tested</div>
                 <div class="name" style="margin-top:12px"><em>Tarjeta con depósito</em></div>
-                <div class="verdict" style="color: rgb(0, 203, 49)">Connected to action</div>
+                <div class="verdict" style="color: var(--success)">Connected to action</div>
                 <div class="why">Described the actual action the user had to take. Changed before launch.</div>
               </div>
             </div>
@@ -167,11 +188,11 @@
 
           <!-- Onboarding v1 mockups -->
           <figure class="figure">
-            <img src="assets/tenpo-fig-04.png" alt="Onboarding v1 — Payment date, Contract, and Deposit screens, with the deposit step marked as the primary drop-off point." style="width:100%;height:auto;display:block;border-radius:8px">
+            <img src="assets/tenpo-fig-04.jpg" alt="Onboarding v1 — Payment date, Contract, and Deposit screens, with the deposit step marked as the primary drop-off point." style="width:100%;height:auto;display:block;border-radius:8px">
             <figcaption class="fig-caption"><span class="num">Fig 04</span><span>Onboarding v1 — three of the inherited steps, with the deposit screen as the primary drop-off (63%).</span></figcaption>
           </figure>
 
-          <div class="result"><em>3%</em> conversion · major drop-off at the deposit step.</div>
+          <div class="result" style="font-weight: 400"><em>3%</em> conversion · major drop-off at the deposit step.</div>
 
           <p>The first hypothesis was almost mechanical: people wanted a credit card, but when they saw they had to deposit money to get one, they walked. The launch had also gone live at month-end, when liquidity is at its lowest in this segment. We assumed this was timing plus a self-selection effect, and that the numbers would correct.</p>
           <p><strong>They didn't.</strong></p>
@@ -193,7 +214,7 @@
 
           <!-- Two proposals comparison -->
           <figure class="figure">
-            <img src="assets/tenpo-fig-two-proposals.png" alt="Side-by-side comparison: 'Our initial proposal — Card with deposit' (one value-proposition screen with deep explanations of credit history, deposit, and future access to a traditional credit card) versus 'The business proposal — Card with savings' (three colorful value-proposition screens emphasizing the savings benefit, with no mention of future access to a traditional credit card)." style="width:100%;height:auto;display:block;border-radius:8px">
+            <img src="assets/tenpo-fig-two-proposals.jpg" alt="Side-by-side comparison: 'Our initial proposal — Card with deposit' (one value-proposition screen with deep explanations of credit history, deposit, and future access to a traditional credit card) versus 'The business proposal — Card with savings' (three colorful value-proposition screens emphasizing the savings benefit, with no mention of future access to a traditional credit card)." style="width:100%;height:auto;display:block;border-radius:8px">
             <figcaption class="fig-caption"><span class="num">Fig 05</span><span>Two proposals on the table: design's "card with deposit" framing vs. business's "card with savings" framing.</span></figcaption>
           </figure>
 
@@ -250,7 +271,7 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow" style="color: var(--accent)">— Insight</div>
-      <blockquote class="pullquote__text" style="max-width: 22ch; font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(34px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.018em; color: var(--ink);">
+      <blockquote class="pullquote__text" style="max-width: 22ch; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5vw, 76px); line-height: 1.14; letter-spacing: -0.018em; color: var(--ink);">
         60% understood the product. 40% didn't. But the dominant blocker wasn't comprehension — it was <span style="color: var(--accent)">50.000 CLP</span>.
       </blockquote>
     </div>
@@ -269,7 +290,7 @@
           <p>In parallel, I shipped the changes that <em>were</em> approved as quick wins: a short in-app video tutorial addressing the comprehension gap, iteration on copy and value proposition, and a final rebrand. The product became <strong>Tarjeta Control</strong> — repositioning the value around control over how much you deposit, how much credit you have, and how you use it. The credit-history benefit stayed in the narrative, but translated into something more concrete: <em>become visible to other banks, open access to real credit later.</em></p>
 
           <h3>The result of Act 2</h3>
-          <div class="result" style="color: rgb(255, 255, 255)">3% → <em>7%</em> conversion</div>
+          <div class="result" style="color: rgb(255, 255, 255); font-weight: 400">3% → <em>7%</em> conversion</div>
           <p>A meaningful jump from copy, framing, and onboarding work alone. But the curve flattened, and the deposit step kept being the ceiling. <em>No amount of better explanation was going to fix what wasn't an explanation problem.</em></p>
         </div>
       </section>
@@ -298,40 +319,39 @@
 <!-- MILESTONES — Full bleed feature -->
 <section class="sec-tobacco reveal" style="padding: clamp(60px, 8vw, 120px) 0;">
   <div class="shell">
-    <div class="meta-label" style="color: rgba(243,238,226,0.7); margin-bottom: 12px">— Fig 07 · Strategic model</div>
-    <h3 style="font-family: var(--serif); font-weight: 380; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: -0.018em; line-height: 1.05; max-width: 22ch; margin-bottom: 48px;">A 5-milestone journey, with rewards visible <em style="font-style:italic">from the start</em>.</h3>
+    <h3 style="font-family: var(--serif); font-weight: 380; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: -0.018em; line-height: 1.14; max-width: 22ch; margin-bottom: 48px;">A 5-milestone journey, with rewards visible <em style="font-style:italic">from the start</em>.</h3>
     <div class="milestones" style="background: transparent;">
       <div class="milestones__step">
         <div class="milestones__num">— 01</div>
         <div class="ms__label">Trigger</div>
-        <div class="ms__title" style="color: rgb(0, 0, 0)">Activate the card</div>
+        <div class="ms__title" style="color: var(--mahogany)">Activate the card</div>
         <div class="ms__reward">Initial deposit → immediate cashback</div>
         <div class="milestones__arrow">→</div>
       </div>
       <div class="milestones__step">
         <div class="milestones__num">— 02</div>
         <div class="ms__label">Trigger</div>
-        <div class="ms__title" style="color: rgb(0, 0, 0)">First purchase</div>
+        <div class="ms__title" style="color: var(--mahogany)">First purchase</div>
         <div class="ms__reward">Benefit at a partner merchant</div>
         <div class="milestones__arrow">→</div>
       </div>
       <div class="milestones__step">
         <div class="milestones__num">— 03</div>
         <div class="ms__label">Trigger</div>
-        <div class="ms__title" style="color: rgb(0, 0, 0)">On-time first payment</div>
+        <div class="ms__title" style="color: var(--mahogany)">On-time first payment</div>
         <div class="ms__reward">Reinforcement of the behavior business needs</div>
         <div class="milestones__arrow">→</div>
       </div>
       <div class="milestones__step">
         <div class="milestones__num">— 04</div>
         <div class="ms__label">Trigger</div>
-        <div class="ms__title" style="color: rgb(0, 0, 0)">Increase your limit</div>
+        <div class="ms__title" style="color: var(--mahogany)">Increase your limit</div>
         <div class="ms__reward">Add more to the deposit</div>
         <div class="milestones__arrow">→</div>
       </div>
       <div class="milestones__step">
         <div class="milestones__num">— 05 · Goal</div>
-        <div class="ms__label">Outcome</div>
+        <div class="ms__label" style="color: var(--accent-on-dark)">Outcome</div>
         <div class="ms__title">Access real credit</div>
         <div class="ms__reward">Tenpo-extended credit, no longer backed by the user's deposit.</div>
       </div>
@@ -383,11 +403,11 @@
           </ul>
 
           <h3>The result of Act 3</h3>
-          <div class="result">7% → <em>12%</em> conversion · <em>4×</em> from baseline</div>
+          <div class="result" style="font-weight: 400">7% → <em>12%</em> conversion · <em>4×</em> from baseline</div>
           <p>The deposit step is no longer the dominant drop-off. The product is now meeting the segment where it actually lives.</p>
 
           <figure class="figure">
-            <img src="assets/tenpo-fig-09.png" alt="Final Tarjeta Control flow — base offer, mixed limit offer, deposit of money, success screen and credit card subhome — annotated with the new design decisions: minimum of 10.000 CLP with visible benefits, mixed limit (deposit $1 CLP, get $1 CLP), quick access to the new minimum, and a milestones system to follow your progress to real credit." style="width:100%;height:auto;display:block;border-radius:8px;background:transparent" />
+            <img src="assets/tenpo-fig-09.jpg" alt="Final Tarjeta Control flow — base offer, mixed limit offer, deposit of money, success screen and credit card subhome — annotated with the new design decisions: minimum of 10.000 CLP with visible benefits, mixed limit (deposit $1 CLP, get $1 CLP), quick access to the new minimum, and a milestones system to follow your progress to real credit." style="width:100%;height:auto;display:block;border-radius:8px;background:transparent" />
             <figcaption class="fig-caption"><span class="num">Fig 09</span><span>Final product in use · current Tarjeta Control, with the new minimum, mixed limit and milestones system annotated.</span></figcaption>
           </figure>
         </div>
@@ -415,7 +435,7 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow">— Closing line</div>
-      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.022em; max-width: 18ch;">
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(40px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.022em; max-width: 18ch;">
         You can't write your way out of the <span style="color: var(--accent)">wrong product model</span>.
       </p>
     </div>
@@ -437,13 +457,12 @@
     <div class="two-col">
       <div class="eyebrow">— Contact</div>
       <div>
-        <h2 class="display footer-headline">Looking for the next
-  complex problem.</h2>
+        <h2 class="display footer-headline" style="font-weight: 400; text-wrap: nowrap">Looking for the next<br><em>complex problem.</em></h2>
         <p class="body-lg footer-sub" style="margin-top:24px">
           Open to senior product design roles, freelance projects, and conversations worth having.
         </p>
         <div style="margin-top:40px">
-          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta" style="font-weight: 400">Say hello <span>→</span></a>
         </div>
       </div>
     </div>

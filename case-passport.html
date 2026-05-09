@@ -4,9 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Designing inside someone else's system — Melanie Bello</title>
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css?v=1778024644241" />
 <script defer src="site.js?v=1778024644241"></script>
 <style>
@@ -227,7 +230,7 @@
   }
 </style>
 </head>
-<body>
+<body class="case-page">
 
 <header class="nav">
   <div class="shell nav-inner">
@@ -256,11 +259,10 @@
 
   <!-- HERO -->
   <section class="case-hero reveal-stagger" data-screen-label="Passport — Hero">
-    <div class="eyebrow">— Case 04 <span class="read-time">· 6 min read</span></div>
+    <div class="eyebrow">— Case 03 <span class="read-time">· 6 min read</span></div>
     <h1>Designing inside someone <em>else's</em> system</h1>
     <p class="lede">A private community platform for Fortune 500 climate signatories — built on vendor software we didn't control, for a client that expected Amazon-level polish.</p>
   </section>
-
   <!-- META -->
   <dl class="case-meta reveal">
     <div>
@@ -281,9 +283,28 @@
     </div>
   </dl>
 
+  <!-- TL;DR -->
+  <section class="tldr-block reveal" aria-labelledby="tldr-heading-passport">
+    <h2 class="tldr-heading" id="tldr-heading-passport">TL;DR</h2>
+    <dl class="tldr">
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Problem</dt>
+      <dd class="tldr__body">TCP's private community platform for Climate Pledge signatories was live but underperforming, built on <em>third-party software we didn't control</em>.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Decision</dt>
+      <dd class="tldr__body"><em>Audited everything before designing anything</em>: WCAG 2.2 AA, navigation, sitemap. Documented every component for three external teams.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Outcome</dt>
+      <dd class="tldr__body">Launched May 2023. <em>16 → 0 critical a11y issues at launch</em>. 45.56% MAU first month. 97.4% organic connections.</dd>
+    </div>
+  </dl>
+  </section>
+
   <!-- HERO IMAGE -->
   <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
-    <img src="assets/passport-final-homepage.png" alt="Passport · TCP private community homepage in production · 1920 desktop layout with the redesigned navigation, hero, and content modules." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+    <img src="assets/passport-final-homepage.jpg" alt="Passport · TCP private community homepage in production · 1920 desktop layout with the redesigned navigation, hero, and content modules." style="display:block; width:100%; height:auto; border-radius: 4px;" />
     <figcaption class="fig-caption"><span class="num">Fig 01</span><span>Passport homepage in production · post-launch, with the navigation and accessibility fixes that shipped.</span></figcaption>
   </figure>
 </main>
@@ -336,7 +357,7 @@
 
           <!-- Audit overview image -->
           <div class="figure">
-            <img src="assets/passport-accessibility-audit.png" alt="Full accessibility audit · two production screens annotated with 16 WCAG 2.2 AA issues — each labelled with its conformity criterion, severity, and concrete fix recommendation." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <img src="assets/passport-accessibility-audit.jpg" alt="Full accessibility audit · two production screens annotated with 16 WCAG 2.2 AA issues — each labelled with its conformity criterion, severity, and concrete fix recommendation." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
             <div class="fig-caption"><span class="num">Fig 02</span><span>WCAG 2.2 audit.</span></div>
           </div>
 
@@ -357,7 +378,7 @@
           <p style="margin-top: 32px">We ran the same audit methodology on the navigation — mapping the full sitemap to identify where the structure was failing users.</p>
 
           <div class="figure">
-            <img src="assets/passport-sitemap-audit.png" alt="Sitemap audit in Figma · the full Passport architecture with magenta annotation nodes distributed across nodes that fail navigation, hierarchy, or wayfinding heuristics." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <img src="assets/passport-sitemap-audit.jpg" alt="Sitemap audit in Figma · the full Passport architecture with magenta annotation nodes distributed across nodes that fail navigation, hierarchy, or wayfinding heuristics." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
             <div class="fig-caption"><span class="num">Fig 03</span><span>Sitemap audit · the platform's full architecture with annotated failures across navigation, hierarchy, and wayfinding.</span></div>
           </div>
         </div>
@@ -383,15 +404,15 @@
           <p>To make the problem concrete for TCP, we mapped a user journey. <em>John</em>, a sustainability manager at Cabify, arrives looking for decarbonization content.</p>
 
           <div class="figure">
-            <img src="assets/passport-john-meet.png" alt="Meet John · sustainability manager at Cabify · persona introduction with three goals on Passport: stay informed about emerging tech, discover best practices, collaborate towards decarbonization." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <img src="assets/passport-john-meet.jpg" alt="Meet John · sustainability manager at Cabify · persona introduction with three goals on Passport: stay informed about emerging tech, discover best practices, collaborate towards decarbonization." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
           </div>
 
           <div class="figure">
-            <img src="assets/passport-john-journey-1.png" alt="John's first attempt · annotated walkthrough of homepage → search → search results, with navigation issues, user thoughts, and dead ends labelled per screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <img src="assets/passport-john-journey-1.jpg" alt="John's first attempt · annotated walkthrough of homepage → search → search results, with navigation issues, user thoughts, and dead ends labelled per screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
           </div>
 
           <div class="figure">
-            <img src="assets/passport-john-journey-2.png" alt="John's second attempt · annotated walkthrough of forums → value chain decarbonization → activating SME suppliers, with breadcrumb failures, left-nav inconsistency, and missing footer surfaced across each screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <img src="assets/passport-john-journey-2.jpg" alt="John's second attempt · annotated walkthrough of forums → value chain decarbonization → activating SME suppliers, with breadcrumb failures, left-nav inconsistency, and missing footer surfaced across each screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
           </div>
 
           <p style="margin-top: 32px">The behavioral data confirmed it. The most-used actions were <em>login</em>, <em>view</em>, and <em>update profile</em> — passive behaviors. <em>Start a discussion</em>, <em>explore forums</em>, <em>post content</em>: barely used. <strong>The navigation was actively suppressing the community behaviors the platform existed to create.</strong></p>
@@ -406,8 +427,8 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow" style="color: rgba(243,238,226,0.7)">— Working method</div>
-      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(34px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.018em; max-width: 24ch; color: var(--paper);">
-        Before exploring any solution, the first question was always: <em style="color:var(--ink)">can this actually be built inside this system?</em>
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5vw, 76px); line-height: 1.14; letter-spacing: -0.018em; max-width: 24ch; color: var(--paper);">
+        Before exploring any solution, the first question was always: <em style="color: var(--accent-on-dark)">can this actually be built inside this system?</em>
       </p>
     </div>
   </div>
@@ -437,7 +458,7 @@
           <p>We reorganized the primary nav into <strong>six sections</strong> with explicit hierarchy, content mapping, and redirect logic. Subtractive design where it mattered: breadcrumbs were removed entirely. They weren't working and Axero's constraints made them unreliable to fix. We designed the hierarchy to be clear enough that users didn't need them.</p>
 
           <div class="figure">
-            <img src="assets/passport-primary-nav.png" alt="Primary navigation proposal · six pillar sections documented with hierarchy, content mapping, and redirect logic for the restructured Passport site." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <img src="assets/passport-primary-nav.jpg" alt="Primary navigation proposal · six pillar sections documented with hierarchy, content mapping, and redirect logic for the restructured Passport site." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
             <div class="fig-caption"><span class="num">Fig 07</span><span>Primary navigation proposal · six pillars, with hierarchy and redirect logic documented per section.</span></div>
           </div>
 
@@ -446,11 +467,11 @@
           <div class="figure">
             <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px;">
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/passport-secondary-nav-admin.png" alt="Secondary navigation · admin state · expanded actions surfaced for community moderators and TCP staff." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/passport-secondary-nav-admin.jpg" alt="Secondary navigation · admin state · expanded actions surfaced for community moderators and TCP staff." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Admin state · with moderation, posting, and TCP-only actions surfaced.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/passport-secondary-nav-nonadmin.png" alt="Secondary navigation · non-admin state · simplified set of actions for regular signatory users." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/passport-secondary-nav-nonadmin.jpg" alt="Secondary navigation · non-admin state · simplified set of actions for regular signatory users." style="display:block; width:100%; height:auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Non-admin state · same structure, only the actions a signatory user can take.</figcaption>
               </figure>
             </div>
@@ -460,17 +481,17 @@
           <p>The same principle of precision applied to handoff. With three external teams involved, any ambiguity became an incorrect implementation that took weeks to correct. Every component delivered to Teleion included the full spec — description, elements, behaviors per breakpoint, motion references, and all states and variants for desktop and mobile.</p>
 
           <div class="figure">
-            <img src="assets/passport-component-description.png" alt="C-43 Latest Stories · Specs page · description, admin permissions, variants & states list, and behavior copy per variant for both desktop and mobile/tablet." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <img src="assets/passport-component-description.jpg" alt="C-43 Latest Stories · Specs page · description, admin permissions, variants & states list, and behavior copy per variant for both desktop and mobile/tablet." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
             <div class="fig-caption"><span class="num">Fig 09</span><span>Description &amp; behavior · variants, states, and per-breakpoint rules documented for the Latest Stories component.</span></div>
           </div>
 
           <div class="figure">
-            <img src="assets/passport-component-elements.png" alt="C-43 Latest Stories · Elements table · numbered list of every element in the component (Title, Subtitle, Secondary CTA, Card, Arrows, Progress Bar) with mandatory toggle, description, and spec links." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <img src="assets/passport-component-elements.jpg" alt="C-43 Latest Stories · Elements table · numbered list of every element in the component (Title, Subtitle, Secondary CTA, Card, Arrows, Progress Bar) with mandatory toggle, description, and spec links." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
             <div class="fig-caption"><span class="num">Fig 10</span><span>Elements · every element catalogued with mandatory flags, descriptions, and links to atomic specs.</span></div>
           </div>
 
           <div class="figure">
-            <img src="assets/passport-component-interactions.png" alt="C-43 Latest Stories · Motion references · hover state behavior for the desktop card, with duration and easing values, plus the 'Get the stories that matter' frame in its expanded layout." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
+            <img src="assets/passport-component-interactions.jpg" alt="C-43 Latest Stories · Motion references · hover state behavior for the desktop card, with duration and easing values, plus the 'Get the stories that matter' frame in its expanded layout." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
             <div class="fig-caption"><span class="num">Fig 11</span><span>Motion references · hover state described step-by-step, with duration (800ms) and easing (0.6, 0, 0.2, 1) specified.</span></div>
           </div>
 
@@ -489,11 +510,11 @@
           <div class="figure">
             <div style="display:grid; grid-template-columns: 1fr; gap: 16px;">
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/passport-final-discover.png" alt="Passport · Discover page in production · 1920 desktop layout with content cards, filters, and the redesigned navigation applied." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/passport-final-discover.jpg" alt="Passport · Discover page in production · 1920 desktop layout with content cards, filters, and the redesigned navigation applied." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Discover · content surface with the redesigned navigation, accessible contrast, and consistent TCP brand applied.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/passport-final-subspace.png" alt="Passport · sub-space page in production · long 1920 desktop layout with content modules, breadcrumb-free hierarchy, and footer present." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/passport-final-subspace.jpg" alt="Passport · sub-space page in production · long 1920 desktop layout with content modules, breadcrumb-free hierarchy, and footer present." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Sub-space · hierarchy clear enough that breadcrumbs aren't needed; footer present on every template.</figcaption>
               </figure>
             </div>
@@ -502,19 +523,19 @@
           <h4>Launch metrics</h4>
           <div class="result-metrics">
             <div class="result-metrics__cell">
-              <div class="v"><em>417</em></div>
+              <div class="v" style="font-weight: 400"><em>417</em></div>
               <div class="l">Signatories on the platform</div>
             </div>
-            <div class="result-metrics__cell">
-              <div class="v"><em>45.56%</em></div>
+            <div class="result-metrics__cell" style="border-width: 0px 1px 0px 10px; padding: 28px 20px 28px 10px">
+              <div class="v"><em style="font-weight: 400">45.56%</em></div>
               <div class="l">Active in the first month</div>
             </div>
-            <div class="result-metrics__cell">
-              <div class="v"><em>97.4%</em></div>
+            <div class="result-metrics__cell" style="padding: 28px 20px 28px 10px">
+              <div class="v"><em style="font-weight: 400">97.4%</em></div>
               <div class="l">Organic connections</div>
             </div>
-            <div class="result-metrics__cell">
-              <div class="v"><em>1.9 days</em></div>
+            <div class="result-metrics__cell" style="padding: 28px 20px 28px 10px">
+              <div class="v"><em style="font-weight: 400">1.9 days</em></div>
               <div class="l">Avg support response time</div>
             </div>
           </div>
@@ -547,7 +568,7 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow">— Closing line</div>
-      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.022em; max-width: 22ch;">
+      <p style="font-family: 'PP Editorial New'; font-style: italic; font-weight: 300; font-size: clamp(40px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.022em; max-width: 22ch;">
         Designing inside someone else's system means making the constraints <span style="color: var(--accent)">part of the brief.</span>
       </p>
     </div>
@@ -569,13 +590,12 @@
     <div class="two-col">
       <div class="eyebrow">— Contact</div>
       <div>
-        <h2 class="display footer-headline">Looking for the next
-  complex problem.</h2>
+        <h2 class="display footer-headline" style="font-weight: 400; text-wrap: nowrap">Looking for the next<br><em>complex problem.</em></h2>
         <p class="body-lg footer-sub" style="margin-top:24px">
           Open to senior product design roles, freelance projects, and conversations worth having.
         </p>
         <div style="margin-top:40px">
-          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta" style="font-weight: 400">Say hello <span>→</span></a>
         </div>
       </div>
     </div>

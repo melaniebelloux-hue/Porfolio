@@ -4,9 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Melanie Bello — Product Designer</title>
+<link rel="preload" as="image" href="assets/tenpo-hover-preview.jpg" fetchpriority="low" />
+<link rel="preload" as="image" href="assets/ib-hover-preview.jpg" fetchpriority="low" />
+<link rel="preload" as="image" href="assets/passport-hover-preview.jpg" fetchpriority="low" />
+<link rel="preload" as="image" href="assets/greyta-hover-preview.jpg" fetchpriority="low" />
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css?v=1778024644241" />
 <script defer src="site.js?v=1778024644241"></script>
 <style>
@@ -30,9 +37,9 @@
   .hero__brow .marker { color: var(--accent); }
   .hero__headline {
     font-family: var(--serif);
-    font-weight: 360;
+    font-weight: 500;
     font-size: clamp(44px, 7vw, 124px);
-    line-height: 0.94;
+    line-height: 1.02;
     letter-spacing: -0.025em;
     text-wrap: balance;
     font-variation-settings: "SOFT" 30, "opsz" 144;
@@ -76,7 +83,7 @@
   @media (prefers-reduced-motion: reduce) {
     .hero__portrait { animation: none; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     .hero { grid-template-columns: 1fr; }
     .hero__portrait {
       grid-row: 1;
@@ -87,6 +94,15 @@
   }
   .hero__headline em { font-style: italic; }
   .hero__headline .crimson { color: var(--accent); font-style: italic; }
+  .hero__head {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2vw, 24px);
+    align-self: end;
+  }
+  .hero__eyebrow {
+    margin: 0;
+  }
 
   .hero-sub {
     margin-top: clamp(40px, 5vw, 64px);
@@ -97,27 +113,35 @@
     padding-bottom: clamp(40px, 5vw, 80px);
     border-bottom: 1px solid var(--rule);
   }
+  .hero-sub > .eyebrow { padding-top: 9px; }
   .hero-sub__cta {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    padding-top: clamp(2px, 0.35vw, 5px);
   }
   .hero-sub__cta a {
     font-family: var(--serif);
     font-size: clamp(22px, 2vw, 28px);
     font-weight: 380;
     letter-spacing: -0.01em;
+    line-height: 1.25;
     display: inline-flex;
     align-items: baseline;
     gap: 14px;
     border-bottom: 1px solid var(--ink);
     padding-bottom: 6px;
-    transition: gap .25s ease, color .2s, border-color .2s;
+    transition: color .2s, border-color .2s;
     width: fit-content;
   }
-  .hero-sub__cta a:hover { gap: 24px; color: var(--accent); border-color: var(--accent); }
+  .hero-sub__cta a .arr {
+    display: inline-block;
+    transition: transform .25s ease;
+  }
+  .hero-sub__cta a:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-sub__cta a:hover .arr { transform: translateY(6px); }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     .hero { grid-template-columns: 1fr; gap: 28px; }
     .hero-sub { grid-template-columns: 1fr; gap: 24px; }
   }
@@ -132,9 +156,9 @@
   .about__title {
     font-family: var(--serif);
     font-size: clamp(32px, 4.6vw, 64px);
-    font-weight: 380;
+    font-weight: 500;
     letter-spacing: -0.02em;
-    line-height: 1.02;
+    line-height: 1.1;
     max-width: 16ch;
     text-wrap: balance;
   }
@@ -149,7 +173,7 @@
   .impact {
     margin-top: 56px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
   }
@@ -175,7 +199,7 @@
     text-transform: uppercase;
     color: var(--mute);
   }
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) {
     .about { grid-template-columns: 1fr; }
     .impact { grid-template-columns: 1fr; }
     .impact__cell { border-right: 0; border-bottom: 1px solid var(--rule); }
@@ -191,19 +215,20 @@
     grid-template-columns: 200px 1fr;
     gap: clamp(20px, 4vw, 60px);
     padding-bottom: clamp(40px, 5vw, 80px);
-    align-items: baseline;
+    align-items: start;
   }
+  .work__intro > .eyebrow { padding-top: clamp(7px, 0.9vw, 14px); }
   .work__intro h2 {
     font-family: var(--serif);
-    font-weight: 380;
+    font-weight: 500;
     font-size: clamp(32px, 4.4vw, 56px);
     letter-spacing: -0.02em;
-    line-height: 1.02;
+    line-height: 1.1;
     max-width: 18ch;
     text-wrap: balance;
   }
   .work__intro h2 em { font-style: italic; }
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) {
     .work__intro { grid-template-columns: 1fr; gap: 16px; }
   }
 
@@ -233,9 +258,9 @@
   .case-row__title {
     font-family: var(--serif);
     font-size: clamp(28px, 3.6vw, 56px);
-    font-weight: 380;
+    font-weight: 500;
     letter-spacing: -0.018em;
-    line-height: 1.02;
+    line-height: 1.1;
     text-wrap: balance;
   }
   .case-row__title em { font-style: italic; }
@@ -310,10 +335,10 @@
     font-weight: 380;
     font-size: clamp(28px, 3.4vw, 44px);
     letter-spacing: -0.012em;
-    line-height: 1.1;
+    line-height: 1.18;
     max-width: 24ch;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) {
     .now-card { grid-template-columns: 1fr; }
   }
 </style>
@@ -340,19 +365,22 @@
 
   <!-- HERO -->
   <section class="hero reveal-stagger in" data-screen-label="Home — Hero">
-    <h1 class="hero__headline">
-      Designing <em>complex</em> products that work for users — and <span class="crimson">survive</span> contact with the business.
-    </h1>
+    <div class="hero__head">
+      <div class="eyebrow hero__eyebrow">Senior Product Designer</div>
+      <h1 class="hero__headline" style="font-weight: 400">
+        Designing <em>complex</em> products that work for users — and <span class="crimson">survive</span> contact with the business.
+      </h1>
+    </div>
     <figure class="hero__portrait">
-      <img src="assets/melanie-portrait.png" alt="Melanie Bello" loading="eager">
+      <img src="assets/melanie-portrait.jpg" alt="Melanie Bello" loading="eager">
     </figure>
   </section>
 
-  <div class="shell hero-sub">
+  <div class="hero-sub">
     <div class="eyebrow">— 01 / Premise</div>
-    <p class="body-lg">From low conversion to real adoption - using data, research and product thinking to fix what actually matters.</p>
+    <p class="body-lg" style="font-family: 'PP Neue Montreal'; font-weight: 400">From low conversion to real adoption - using data, research and product thinking to fix what actually matters.</p>
     <div class="hero-sub__cta" style="text-align: right; align-items: flex-end">
-      <a href="#work" class="hero-view-work"><span class="arr">↓</span> View work</a>
+      <a href="#work" class="hero-view-work" style="font-weight: 400">View work <span class="arr">↓</span></a>
       <div class="eyebrow" style="margin-top:8px">
 </div>
     </div>
@@ -364,22 +392,18 @@
     <div>
       <h2 class="about__title">Where business logic meets <em>user behavior</em>.</h2>
       <div class="about__body">
-        <p>6+ years across fintech, banking, and B2B. Currently leading product design at <strong>Tenpo</strong>, a Chilean neobank. Previously with <strong>BBVA</strong>, <strong>Amazon's Climate Pledge</strong>, and <strong>Banco Supervielle</strong>.</p>
+        <p>6+ years across fintech, banking, and B2B. Currently leading product design at <strong style="font-weight: 600">Tenpo</strong>, a Chilean neobank. Previously with <strong style="font-weight: 600">BBVA</strong>, <strong style="font-weight: 600">Amazon's Climate Pledge</strong>, and <strong style="font-weight: 600">Banco Supervielle</strong>.</p>
         <p>In financial products, designing for the user isn't enough — you have to design with the business model, the operational constraints, and the risk logic in the same breath. I work end-to-end on credit, insurance, payments, and fraud flows. The constraints aren't obstacles. They're part of the brief.</p>
       </div>
 
       <div class="impact">
         <div class="impact__cell">
-          <div class="v"><em>4×</em></div>
+          <div class="v" style="font-weight: 400"><em>4×</em></div>
           <div class="l">Onboarding completion</div>
         </div>
-        <div class="impact__cell" style="border-width: 0px 1px 0px 0px">
-          <div class="v" style="margin: 0px 0px 0px 10px">40 min → <em>5 min</em></div>
-          <div class="l" style="margin: 10px 0px 0px 10px">Bulk payments task time</div>
-        </div>
         <div class="impact__cell">
-          <div class="v" style="margin: 0px 0px 0px 10px"><em>3×</em></div>
-          <div class="l" style="margin: 10px 0px 0px 10px">Insurance conversion</div>
+          <div class="v" style="margin: 0px 0px 0px 10px; font-weight: 400">40 min → <em style="font-weight: 400">5 min</em></div>
+          <div class="l" style="margin: 10px 0px 0px 10px">Bulk payments task time</div>
         </div>
       </div>
     </div>
@@ -406,7 +430,7 @@
   <section class="work" id="work" data-screen-label="Home — Selected Work">
     <div class="work__intro">
       <div class="eyebrow">— 03 / Selected work</div>
-      <h2>Three projects, three contexts. What they share: <em>end-to-end ownership</em> and measurable outcomes.</h2>
+      <h2>Four projects, four contexts. What they share: <em>end-to-end ownership</em> and measurable outcomes.</h2>
     </div>
 
     <a href="case-tenpo.html" class="case-row" data-preview="tenpo">
@@ -446,9 +470,9 @@
     </a>
 
     <a href="case-greyta.html" class="case-row" data-preview="greyta">
-      <div class="case-row__num">— 04<br><span class="read-time" style="margin-top:6px;display:inline-block">5 min read</span></div>
+      <div class="case-row__num">— 04 <span class="case-row__tag">· Side project</span><br><span class="read-time" style="margin-top:6px;display:inline-block">5 min read</span></div>
       <h3 class="case-row__title">The pieces that <em>didn't sell</em></h3>
-      <p class="case-row__preview">Launched a ceramics brand. The first pieces didn't sell. The ones that did rebuilt the brand — and led to a 320-piece wholesale commission for a specialty café opening.</p>
+      <p class="case-row__preview">Launched a ceramics brand. The first pieces didn't sell. The ones that did rebuilt the brand — and led to a 350-piece wholesale commission for a specialty café opening.</p>
       <div class="case-row__cta">View case study <span class="arrow">→</span></div>
       <div class="case-row__tags tag-row">
         <span class="tag">Physical Product</span>
@@ -467,14 +491,13 @@
     <div class="two-col">
       <div class="eyebrow">— 04 / Contact</div>
       <div>
-        <h2 class="display footer-headline" style="font-family: Fraunces">Looking for the next
-complex problem.</h2>
+        <h2 class="display footer-headline" style="font-family: 'PP Editorial New'; font-weight: 400; text-wrap: nowrap">Looking for the next<br><em>complex problem.</em></h2>
         <p class="body-lg footer-sub" style="margin-top:24px">Open to senior product design roles, freelance projects,
 and conversations worth having.</p>
         <div style="margin-top:40px">
-          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta" style="font-weight: 400">Say hello <span>→</span></a>
         </div>
-        <div class="footer-socials">
+        <div class="footer-socials" style="font-weight: 400">
           <a href="https://www.linkedin.com/in/melaniebello/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
           <a href="assets/Melanie_Bello_CV.pdf" target="_blank" rel="noopener" download>Read.cv <span class="arr">↗</span></a>
           <a href="mailto:melanie.bello.ux@gmail.com">Email <span class="arr">↗</span></a>
@@ -497,9 +520,9 @@ and conversations worth having.</p>
   const rows = document.querySelectorAll('.case-row');
 
   const previews = {
-    tenpo: { img: 'assets/tenpo-hover-preview.png', ratio: '5/3', alt: 'Tarjeta Control · 3 final mobile screens' },
-    ib:    { img: 'assets/ib-hover-preview.png', ratio: '1757/1218', alt: 'Interbanking · Pago de servicios desktop screen' },
-    passport: { img: 'assets/passport-hover-preview.png', ratio: '5760/3240', alt: 'Passport · TCP private community platform homepage' },
+    tenpo: { img: 'assets/tenpo-hover-preview.jpg', ratio: '5/3', alt: 'Tarjeta Control · 3 final mobile screens' },
+    ib:    { img: 'assets/ib-hover-preview.jpg', ratio: '1757/1218', alt: 'Interbanking · Pago de servicios desktop screen' },
+    passport: { img: 'assets/passport-hover-preview.jpg', ratio: '5760/3240', alt: 'Passport · TCP private community platform homepage' },
     greyta:{ img: 'assets/greyta-hover-preview.jpg', ratio: '3024/4032', alt: 'Greytà Studio · ceramic mug held in hands' },
   };
 
@@ -532,6 +555,21 @@ and conversations worth having.</p>
       layer.innerHTML = '';
     });
   });
+
+  // Pre-fetch preview images so hover doesn't flash
+  function prefetchPreviews() {
+    Object.values(previews).forEach(p => {
+      if (p.img) {
+        const img = new Image();
+        img.src = p.img;
+      }
+    });
+  }
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(prefetchPreviews, { timeout: 2000 });
+  } else {
+    setTimeout(prefetchPreviews, 1000);
+  }
 </script>
 </body>
 </html>

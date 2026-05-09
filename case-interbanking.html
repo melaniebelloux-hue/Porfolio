@@ -4,13 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>One payment, 300 services — Melanie Bello</title>
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css?v=1778024644241" />
 <script defer src="site.js?v=1778024644241"></script>
 </head>
-<body>
+<body class="case-page">
 
 <header class="nav">
   <div class="shell nav-inner">
@@ -43,7 +46,6 @@
     <h1>One payment, <em>300 services</em></h1>
     <p class="lede">50 utility payments used to take 40 minutes, one by one. That was the obvious problem. The hidden one took longer to find.</p>
   </section>
-
   <!-- META -->
   <dl class="case-meta reveal">
     <div>
@@ -64,9 +66,28 @@
     </div>
   </dl>
 
+  <!-- TL;DR -->
+  <section class="tldr-block reveal" aria-labelledby="tldr-heading-interbanking">
+    <h2 class="tldr-heading" id="tldr-heading-interbanking">TL;DR</h2>
+    <dl class="tldr">
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Problem</dt>
+      <dd class="tldr__body">A large company with 300 monthly utility payments wasn't using Interbanking — loading services one by one was unviable. The brief said: <em>build a file upload</em>.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Decision</dt>
+      <dd class="tldr__body"><em>Pushed back on the brief</em>. Research split users into two segments and surfaced an existing favourites feature most users didn't know about.</dd>
+    </div>
+    <div class="tldr__cell">
+      <dt class="tldr__label">— Outcome</dt>
+      <dd class="tldr__body">50 services: <em>40 min → under 5 min</em>. Manual bulk in production. Favourites visibility shipped as a separate workstream.</dd>
+    </div>
+  </dl>
+  </section>
+
   <!-- HERO IMAGE -->
   <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
-    <img src="assets/ib-hero.png" alt="Interbanking · redesigned bulk payment flow · two desktop screens showing service-add panel, multi-invoice table, and save-as-favorite drawer." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+    <img src="assets/ib-hero.jpg" alt="Interbanking · redesigned bulk payment flow · two desktop screens showing service-add panel, multi-invoice table, and save-as-favorite drawer." style="display:block; width:100%; height:auto; border-radius: 4px;" />
     <figcaption class="fig-caption"><span class="num">Fig 01</span><span>Redesigned bulk payment flow · service-add, multi-invoice selection, save-as-favorite.</span></figcaption>
   </figure>
 </main>
@@ -97,11 +118,11 @@
             <div class="l">Services / month for largest customer</div>
           </div>
           <div class="stats__cell">
-            <div class="v" style="margin: 0px 0px 0px 10px"><em>40</em> min</div>
+            <div class="v" style="margin: 0px 0px 0px 10px; font-weight: 400"><em>40</em> min</div>
             <div class="l" style="margin: 10px 0px 0px 10px">Old time for 50 services</div>
           </div>
           <div class="stats__cell">
-            <div class="v" style="margin: 0px 0px 0px 10px">3 roles</div>
+            <div class="v" style="margin: 0px 0px 0px 10px; font-weight: 400">3 roles</div>
             <div class="l" style="margin: 10px 0px 0px 10px">In enterprise authorization flow</div>
           </div>
         </div>
@@ -121,7 +142,7 @@
 
           <!-- Original flow diagram -->
           <div class="figure">
-            <img src="assets/ib-original-flow.png" alt="Original flow · five labelled steps connected with arrows: Search service, Select an invoice, Save as favourite, Add to cart, Prepare payment. Every service repeats the full chain." style="display:block; width:100%; height:auto; border-radius: 4px;" />
+            <img src="assets/ib-original-flow.jpg" alt="Original flow · five labelled steps connected with arrows: Search service, Select an invoice, Save as favourite, Add to cart, Prepare payment. Every service repeats the full chain." style="display:block; width:100%; height:auto; border-radius: 4px;" />
             <div class="fig-caption"><span class="num">Fig 02</span><span>Original one-by-one flow · the full screen chain repeats per service. 50 services = 50 loops.</span></div>
           </div>
         </div>
@@ -176,8 +197,8 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow" style="color: rgba(243,238,226,0.7)">— Hidden value</div>
-      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(34px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.018em; max-width: 22ch; color: var(--paper);">
-        The feature that unlocked adoption <em style="color:var(--ink)">already existed.</em> Nobody knew it was there.
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(34px, 5vw, 76px); line-height: 1.14; letter-spacing: -0.018em; max-width: 22ch; color: var(--paper);">
+        The feature that unlocked adoption <em style="color: var(--accent-on-dark)">already existed.</em> Nobody knew it was there.
       </p>
     </div>
   </div>
@@ -227,19 +248,19 @@
           <div class="figure">
             <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px;">
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-multi-service-search.png" alt="Multi-service search · web · empresa picker open with Edenor, Metrogas, Telecom, Edesur, Personal." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-multi-service-search.jpg" alt="Multi-service search · web · empresa picker open with Edenor, Metrogas, Telecom, Edesur, Personal." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 1 · Searching for services across companies.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-add-multiple.png" alt="Adding multiple services in the same screen · empresa form on the left, services-added panel on the right with Edenor and Metrogas grouped, inline error state." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-add-multiple.jpg" alt="Adding multiple services in the same screen · empresa form on the left, services-added panel on the right with Edenor and Metrogas grouped, inline error state." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 2 · Adding more than one service in the same screen.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-invoice-selection.png" alt="Invoice selection · cross-service batch · Edenor expanded with two invoices selected, Metrogas collapsed, total summary header." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-invoice-selection.jpg" alt="Invoice selection · cross-service batch · Edenor expanded with two invoices selected, Metrogas collapsed, total summary header." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 3 · Reviewing invoices from multiple services side by side.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-saving-favourite.png" alt="Saving as favourite · drawer overlay on the right with name field and 3 included services (Personal, Telecom, Edenor) listed with their identifiers; informational note about automatic invoice lookup next month." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-saving-favourite.jpg" alt="Saving as favourite · drawer overlay on the right with name field and 3 included services (Personal, Telecom, Edenor) listed with their identifiers; informational note about automatic invoice lookup next month." style="display:block; width:100%; height:auto; aspect-ratio: 3513/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Step 4 · Saving invoices from different services together as a favourite.</figcaption>
               </figure>
             </div>
@@ -252,18 +273,18 @@
           <div class="figure">
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px 16px;">
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-educational-wizard.png" alt="Educational wizard · 'Guarda tus facturas' tooltip pointing to Guardar como favorito button on the invoice selection screen, explaining how saving makes invoices appear automatically next month." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-educational-wizard.jpg" alt="Educational wizard · 'Guarda tus facturas' tooltip pointing to Guardar como favorito button on the invoice selection screen, explaining how saving makes invoices appear automatically next month." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Educational wizard · in-flow tooltip on the invoice selection screen, surfacing what "Guardar como favorito" actually does for next month.</figcaption>
               </figure>
               <figure style="margin:0; display:flex; flex-direction:column; gap:8px;">
-                <img src="assets/ib-contextual-message.png" alt="Contextual message · 'Tus facturas favoritas' tooltip on the Pagos sub-home, pointing to the next-due-dates table and explaining how favourited invoices auto-appear in the calendar." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
+                <img src="assets/ib-contextual-message.jpg" alt="Contextual message · 'Tus facturas favoritas' tooltip on the Pagos sub-home, pointing to the next-due-dates table and explaining how favourited invoices auto-appear in the calendar." style="display:block; width:100%; height:auto; aspect-ratio: 3522/2436; object-fit: cover; object-position: center; border-radius: 4px; background: var(--bg);" />
                 <figcaption style="font-size: 13px; color: var(--ink-soft); line-height: 1.4;">Contextual message · on the Pagos sub-home, the upcoming-dues table makes the payoff of saving favourites visible at a glance.</figcaption>
               </figure>
             </div>
           </div>
 
           <h3>The result</h3>
-          <div class="result">50 services: 40 min → <em style="color: rgb(255, 255, 255)">&lt; 5 min</em></div>
+          <div class="result" style="font-weight: 400">50 services: 40 min → <em style="color: rgb(255, 255, 255)">&lt; 5 min</em></div>
           <p>At 300 services, the reduction compounds further. The manual bulk flow is in production. Because the platform is mid-migration to a new architecture, rollout is currently limited to users on the updated version — full adoption metrics will consolidate as the migration completes. The expected impact is direct: utility payments are one of the highest-revenue operations on the platform. <em>Reducing friction at this scale drives adoption, and adoption drives revenue.</em></p>
         </div>
       </section>
@@ -290,7 +311,7 @@
   <div class="shell">
     <div class="two-col">
       <div class="eyebrow">— Closing line</div>
-      <p style="font-family: var(--serif); font-style: italic; font-weight: 360; font-size: clamp(40px, 6vw, 92px); line-height: 1.02; letter-spacing: -0.022em; max-width: 22ch;">
+      <p style="font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(40px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.022em; max-width: 22ch;">
         Questioning the solution before building it saved <span style="color: var(--accent)">six months</span> of the wrong work.
       </p>
     </div>
@@ -312,13 +333,12 @@
     <div class="two-col">
       <div class="eyebrow">— Contact</div>
       <div>
-        <h2 class="display footer-headline">Looking for the next
-  complex problem.</h2>
+        <h2 class="display footer-headline" style="font-weight: 400; text-wrap: nowrap">Looking for the next<br><em>complex problem.</em></h2>
         <p class="body-lg footer-sub" style="margin-top:24px">
-          Open to senior product design roles, freelance projects, and converastions worth having.
+          Open to senior product design roles, freelance projects, and conversations worth having.
         </p>
         <div style="margin-top:40px">
-          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta">Say hello <span>→</span></a>
+          <a href="mailto:melanie.bello.ux@gmail.com" class="footer-cta" style="font-weight: 400">Say hello <span style="font-weight: 400">→</span></a>
         </div>
       </div>
     </div>
