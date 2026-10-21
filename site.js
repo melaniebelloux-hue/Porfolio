@@ -116,6 +116,13 @@
     update();
   }
 
+  // ---- Mobile nav: close with Escape ----
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const t = document.getElementById('nav-toggle');
+    if (t && t.checked) { t.checked = false; t.focus(); }
+  });
+
   // ---- Mobile nav: close on link tap ----
   document.addEventListener('click', (e) => {
     const a = e.target.closest('.nav-links a');

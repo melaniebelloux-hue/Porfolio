@@ -441,8 +441,8 @@ a { color: inherit; text-decoration: none; }
 .nav-toggle { display: none; }
 .nav-burger {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   background: transparent;
@@ -488,9 +488,10 @@ a { color: inherit; text-decoration: none; }
     background: #f7f3ea;
     background-color: #f7f3ea;
     border-left: 1px solid var(--rule-strong);
-    box-shadow: -16px 0 40px rgba(20,18,15,0.18);
+    box-shadow: none;
     transform: translateX(100%);
-    transition: transform .32s cubic-bezier(.2,.7,.2,1);
+    visibility: hidden;
+    transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .32s ease, visibility 0s linear .32s;
     z-index: 60;
     font-size: 22px;
     font-family: var(--serif);
@@ -505,7 +506,12 @@ a { color: inherit; text-decoration: none; }
     padding: 18px 0;
     border-bottom: 1px solid var(--rule);
   }
-  .nav-inner:has(.nav-toggle:checked) .nav-links { transform: translateX(0); }
+  .nav-inner:has(.nav-toggle:checked) .nav-links {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: -16px 0 40px rgba(20,18,15,0.18);
+    transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .32s ease, visibility 0s;
+  }
   .nav-inner:has(.nav-toggle:checked) .nav-burger .nav-burger__bars::before { top: 50%; transform: translateY(-50%) rotate(45deg); }
   .nav-inner:has(.nav-toggle:checked) .nav-burger .nav-burger__bars::after  { top: 50%; transform: translateY(-50%) rotate(-45deg); }
   .nav-inner:has(.nav-toggle:checked) .nav-burger .nav-burger__bars span { opacity: 0; }
@@ -1663,5 +1669,44 @@ body.no-crimson { --accent: var(--mahogany); }
   .tldr {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+}
+
+
+/* ---- Small-screen and touch adaptations ---- */
+/* Nothing should ever widen the page sideways (clip does not break sticky). */
+html, body { overflow-x: clip; }
+
+/* The footer headline is set to nowrap inline; let it wrap on narrow phones. */
+@media (max-width: 480px) {
+  .footer-headline { text-wrap: balance !important; }
+}
+
+/* Comfortable tap targets for small text links on touch screens. */
+@media (pointer: coarse) {
+  .nav-brand,
+  .hero-view-work,
+  .footer-socials a,
+  .footer-meta a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Keyboard access to the mobile menu: the checkbox stays focusable (visually hidden)
+   and shows its focus ring on the burger. */
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .nav-inner:has(.nav-toggle:focus-visible) .nav-burger {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 }
