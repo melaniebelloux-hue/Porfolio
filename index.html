@@ -4,10 +4,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Melanie Bello — Product Designer</title>
-<link rel="preload" as="image" href="assets/tenpo-hover-preview.jpg" fetchpriority="low" />
-<link rel="preload" as="image" href="assets/ib-hover-preview.jpg" fetchpriority="low" />
-<link rel="preload" as="image" href="assets/passport-hover-preview.jpg" fetchpriority="low" />
-<link rel="preload" as="image" href="assets/greyta-hover-preview.jpg" fetchpriority="low" />
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
@@ -234,30 +230,36 @@
 
   .case-row {
     display: grid;
-    grid-template-columns: 80px 1fr 1.4fr 200px;
-    gap: clamp(20px, 3vw, 48px);
-    align-items: end;
+    grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      "num title   media"
+      "num preview media"
+      "num tags    media"
+      "num cta     media";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(20px, 3vw, 48px);
+    align-items: start;
     padding: clamp(28px, 4vw, 48px) 0;
     border-top: 1px solid var(--rule);
     text-decoration: none;
     color: var(--ink);
     position: relative;
-    transition: padding-left .35s ease, background .35s ease;
+    transition: background .35s ease;
   }
   .case-row:last-of-type { border-bottom: 1px solid var(--rule); }
-  .case-row:hover {
-    padding-left: 16px;
-    background: var(--bg-2);
-  }
+  .case-row:hover { background: var(--bg-2); }
   .case-row__num {
+    grid-area: num;
+    padding-top: 10px;
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.18em;
     color: var(--mute);
   }
   .case-row__title {
+    grid-area: title;
     font-family: var(--serif);
-    font-size: clamp(28px, 3.6vw, 56px);
+    font-size: clamp(28px, 3.6vw, 52px);
     font-weight: 500;
     letter-spacing: -0.018em;
     line-height: 1.1;
@@ -266,13 +268,21 @@
   .case-row__title em { font-style: italic; }
   .case-row:hover .case-row__title em { color: var(--accent); }
   .case-row__preview {
+    grid-area: preview;
+    margin-top: 20px;
     font-size: 15px;
     line-height: 1.55;
     color: var(--mute);
     max-width: 48ch;
   }
+  .case-row__tags {
+    grid-area: tags;
+    margin-top: 20px;
+  }
   .case-row__cta {
-    text-align: right;
+    grid-area: cta;
+    align-self: end;
+    margin-top: 32px;
     font-family: var(--mono);
     font-size: 11px;
     letter-spacing: 0.18em;
@@ -281,43 +291,48 @@
     transition: color .2s;
   }
   .case-row__cta .arrow { display: inline-block; transition: transform .25s ease; }
-  .case-row:hover .case-row__cta .arrow { transform: translateX(8px); color: var(--accent); }
-  .case-row__tags {
-    grid-column: 2 / 4;
-    margin-top: 14px;
-    margin-bottom: -8px;
-  }
-  @media (max-width: 980px) {
-    .case-row { grid-template-columns: 60px 1fr; gap: 16px 24px; }
-    .case-row__preview { grid-column: 1 / -1; max-width: none; }
-    .case-row__cta { grid-column: 1 / -1; text-align: left; }
-    .case-row__tags { grid-column: 1 / -1; margin-top: 4px; }
-  }
-
-  /* Hover preview floating card */
-  .preview-layer {
-    position: fixed;
-    pointer-events: none;
-    width: 320px;
-    aspect-ratio: 4/5;
-    z-index: 30;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.96);
-    transition: opacity .25s ease, transform .25s ease;
-    border-radius: 2px;
+  .case-row:hover .case-row__cta { color: var(--accent); }
+  .case-row:hover .case-row__cta .arrow { transform: translateX(8px); }
+  .case-row__media {
+    grid-area: media;
+    margin: 0;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
-    box-shadow: 0 30px 60px -20px rgba(26,23,20,0.45);
+    border-radius: 2px;
+    background: var(--bg-2);
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
   }
-  .preview-layer.preview-layer--img {
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
+  .case-row__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
   }
-  .preview-layer.visible {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+  .case-row:hover .case-row__media img { transform: scale(1.03); }
+  @media (max-width: 980px) {
+    .case-row {
+      grid-template-columns: 60px minmax(0, 1fr);
+      grid-template-areas:
+        "media   media"
+        "num     title"
+        "preview preview"
+        "tags    tags"
+        "cta     cta";
+      grid-template-rows: none;
+      column-gap: 16px;
+    }
+    .case-row__media { margin-bottom: 24px; }
+    .case-row__num { padding-top: 6px; }
+    .case-row__preview { max-width: 62ch; margin-top: 16px; }
+    .case-row__tags { margin-top: 16px; }
+    .case-row__cta { margin-top: 20px; }
   }
-  @media (max-width: 980px) { .preview-layer { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .case-row__media img, .case-row__cta .arrow { transition: none; }
+    .case-row:hover .case-row__media img { transform: none; }
+  }
 
   /* Marquee separator copy variant */
   .home-marquee .marquee__track { font-style: italic; }
@@ -350,7 +365,7 @@
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
     <a href="index.html" class="nav-brand"><img src="assets/mb-logo.png" alt="MB" class="nav-brand__mark"><span class="nav-brand__name">Melanie Bello</span></a>
     <nav class="nav-links">
-      <a href="#work" class="active">Index</a>
+      <a href="#" class="active">Index</a>
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
@@ -434,6 +449,7 @@
     </div>
 
     <a href="case-tenpo.html" class="case-row" data-preview="tenpo">
+      <figure class="case-row__media"><img src="assets/tenpo-hover-preview.jpg" width="800" height="479" loading="lazy" decoding="async" alt="Tarjeta Control: three final mobile screens of the secured credit card onboarding" style="object-position: center"></figure>
       <div class="case-row__num">— 01<br><span class="read-time" style="margin-top:6px;display:inline-block">9 min read</span></div>
       <h3 class="case-row__title">The credit card people <em>couldn't afford</em></h3>
       <p class="case-row__preview">A secured credit card with under 3% onboarding completion. UX iterations got us to 7%. The real fix came from rethinking the product model itself — and took completion to 12%.</p>
@@ -446,6 +462,7 @@
     </a>
 
     <a href="case-interbanking.html" class="case-row" data-preview="ib">
+      <figure class="case-row__media"><img src="assets/ib-hover-preview.jpg" width="800" height="555" loading="lazy" decoding="async" alt="Interbanking: bulk service payment screen, adding multiple services to one payment" style="object-position: center top"></figure>
       <div class="case-row__num">— 02<br><span class="read-time" style="margin-top:6px;display:inline-block">7 min read</span></div>
       <h3 class="case-row__title">One payment, <em>300 services</em></h3>
       <p class="case-row__preview">50 utility payments used to take 40 minutes, one by one. A redesigned bulk flow — modeled with KLM analysis — takes it under 5 and scales to 300 services per operation.</p>
@@ -458,6 +475,7 @@
     </a>
 
     <a href="case-passport.html" class="case-row" data-preview="passport">
+      <figure class="case-row__media"><img src="assets/passport-hover-preview.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Passport: homepage of the private community platform for Climate Pledge signatories" style="object-position: center top"></figure>
       <div class="case-row__num">— 03<br><span class="read-time" style="margin-top:6px;display:inline-block">6 min read</span></div>
       <h3 class="case-row__title">Designing inside someone <em>else's</em> system</h3>
       <p class="case-row__preview">A private community platform for Fortune 500 climate signatories — built on vendor software we didn't control, for a client expecting Amazon-level polish. WCAG audit first, navigation second, design third.</p>
@@ -470,6 +488,7 @@
     </a>
 
     <a href="case-greyta.html" class="case-row" data-preview="greyta">
+      <figure class="case-row__media"><img src="assets/greyta-hover-preview.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="Greytà Studio: handmade stoneware mug held in two hands" style="object-position: center 35%"></figure>
       <div class="case-row__num">— 04 <span class="case-row__tag">· Side project</span><br><span class="read-time" style="margin-top:6px;display:inline-block">5 min read</span></div>
       <h3 class="case-row__title">The pieces that <em>didn't sell</em></h3>
       <p class="case-row__preview">Launched a ceramics brand. The first pieces didn't sell. The ones that did rebuilt the brand — and led to a 350-piece wholesale commission for a specialty café opening.</p>
@@ -510,65 +529,5 @@
   </div>
 </footer>
 
-<!-- Hover preview overlay -->
-<div class="preview-layer" id="previewLayer" aria-hidden="true"></div>
-
-<script>
-  // Hover preview for case rows
-  const layer = document.getElementById('previewLayer');
-  const rows = document.querySelectorAll('.case-row');
-
-  const previews = {
-    tenpo: { img: 'assets/tenpo-hover-preview.jpg', ratio: '5/3', alt: 'Tarjeta Control · 3 final mobile screens' },
-    ib:    { img: 'assets/ib-hover-preview.jpg', ratio: '1757/1218', alt: 'Interbanking · Pago de servicios desktop screen' },
-    passport: { img: 'assets/passport-hover-preview.jpg', ratio: '5760/3240', alt: 'Passport · TCP private community platform homepage' },
-    greyta:{ img: 'assets/greyta-hover-preview.jpg', ratio: '3024/4032', alt: 'Greytà Studio · ceramic mug held in hands' },
-  };
-
-  rows.forEach(row => {
-    const key = row.getAttribute('data-preview');
-    row.addEventListener('mouseenter', () => {
-      const p = previews[key];
-      if (!p) return;
-      if (p.img) {
-        layer.className = 'preview-layer preview-layer--img visible';
-        layer.style.aspectRatio = p.ratio || '4/5';
-        // Portrait images get a narrower frame so they don't overpower the cursor
-        const r = (p.ratio || '4/5').split('/').map(Number);
-        const isPortrait = r[0] < r[1];
-        layer.style.width = isPortrait ? '300px' : '440px';
-        layer.innerHTML = '<img src="' + p.img + '" alt="' + (p.alt || '') + '" style="width:100%;height:100%;object-fit:contain;display:block">';
-      } else {
-        layer.className = 'preview-layer placeholder ' + p.cls + ' visible';
-        layer.style.aspectRatio = '4/5';
-        layer.style.width = '320px';
-        layer.innerHTML = '<div class="placeholder__label">' + p.label.replace(/\n/g,'<br/>') + '</div>';
-      }
-    });
-    row.addEventListener('mousemove', (e) => {
-      layer.style.left = e.clientX + 'px';
-      layer.style.top  = e.clientY + 'px';
-    });
-    row.addEventListener('mouseleave', () => {
-      layer.className = 'preview-layer';
-      layer.innerHTML = '';
-    });
-  });
-
-  // Pre-fetch preview images so hover doesn't flash
-  function prefetchPreviews() {
-    Object.values(previews).forEach(p => {
-      if (p.img) {
-        const img = new Image();
-        img.src = p.img;
-      }
-    });
-  }
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(prefetchPreviews, { timeout: 2000 });
-  } else {
-    setTimeout(prefetchPreviews, 1000);
-  }
-</script>
 </body>
 </html>

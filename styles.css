@@ -898,6 +898,7 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 
 /* ---- Case study header ---- */
 
+.figure + .case-meta { margin-top: clamp(32px, 5vw, 56px); }
 .case-meta {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
