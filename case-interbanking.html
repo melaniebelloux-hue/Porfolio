@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>One payment, 300 services — Melanie Bello</title>
+<title>One payment, 300 services · Melanie Bello</title>
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
@@ -78,7 +78,7 @@
     <dl class="tldr">
     <div class="tldr__cell">
       <dt class="tldr__label">— Problem</dt>
-      <dd class="tldr__body">A large company with 300 monthly utility payments wasn't using Interbanking — loading services one by one was unviable. The brief said: <em>build a file upload</em>.</dd>
+      <dd class="tldr__body">A large company with 300 monthly utility payments wasn't using Interbanking: loading services one by one was unviable. The brief said: <em>build a file upload</em>.</dd>
     </div>
     <div class="tldr__cell">
       <dt class="tldr__label">— Decision</dt>
@@ -109,8 +109,8 @@
       <!-- CONTEXT -->
       <section id="context" class="reveal">
         <div class="meta-label" style="color:var(--accent); margin-bottom: 16px">— Context</div>
-        <p>Interbanking is Argentina's main B2B financial platform — a hub where companies consolidate all their bank accounts and operate payments, collections, investments, and more in one place. Users range from SME owners handling everything themselves to enterprise treasury teams where preparing, authorizing, and sending a payment are three separate roles, handled by three separate people.</p>
-        <p>I worked in the payments vertical. Within it, utility payments — paying recurring services like electricity, telecom, or municipal taxes — was one of the highest-revenue operations on the platform. It was also, for companies paying dozens of services per month, one of the most painful.</p>
+        <p>Interbanking is Argentina's main B2B financial platform, a hub where companies consolidate all their bank accounts and operate payments, collections, investments, and more in one place. Users range from SME owners handling everything themselves to enterprise treasury teams where preparing, authorizing, and sending a payment are three separate roles, handled by three separate people.</p>
+        <p>I worked in the payments vertical. Within it, utility payments (paying recurring services like electricity, telecom, or municipal taxes) was one of the highest-revenue operations on the platform. It was also, for companies paying dozens of services per month, one of the most painful.</p>
 
         <!-- Quick stat row -->
         <div class="stats">
@@ -136,10 +136,10 @@
 
         <div class="act-prose">
           <h3>The request came from commercial. The solution came pre-packaged.</h3>
-          <p>A commercial lead flagged an insight: a large company with 300 monthly utility payments wasn't using Interbanking to pay them. They were using a competing platform — and the reason was simple. Loading 300 services one by one wasn't something they were willing to do. They wanted a file upload.</p>
+          <p>A commercial lead flagged an insight: a large company with 300 monthly utility payments wasn't using Interbanking to pay them. They were using a competing platform, and the reason was simple. Loading 300 services one by one wasn't something they were willing to do. They wanted a file upload.</p>
           <p>That was the brief: <em>build a bulk import via file.</em></p>
-          <p>Before designing anything, I started pulling on the technical thread. Interbanking's utility payment search runs through an external API with strict lookup constraints — you can't search by free text or barcode, only by specific identifier fields defined per service type. Any file parsing solution would need an algorithm robust enough to map a client's file to that structure, handle errors correctly, and not create more problems than it solved. When I raised this with the tech leads, the estimate confirmed it: <strong>high development cost, real risk of poor data quality.</strong></p>
-          <p>I went to the PO with a counter-proposal: split into two tracks. First, a manual bulk flow — let users search and add multiple services in a single session instead of repeating the full flow one by one. Faster to build, immediate value, lower risk. But before locking in either track, I wanted to talk to actual companies.</p>
+          <p>Before designing anything, I started pulling on the technical thread. Interbanking's utility payment search runs through an external API with strict lookup constraints: you can't search by free text or barcode, only by specific identifier fields defined per service type. Any file parsing solution would need an algorithm robust enough to map a client's file to that structure, handle errors correctly, and not create more problems than it solved. When I raised this with the tech leads, the estimate confirmed it: <strong>high development cost, real risk of poor data quality.</strong></p>
+          <p>I went to the PO with a counter-proposal: split into two tracks. First, a manual bulk flow: let users search and add multiple services in a single session instead of repeating the full flow one by one. Faster to build, immediate value, lower risk. But before locking in either track, I wanted to talk to actual companies.</p>
 
           <!-- Original flow diagram -->
           <div class="figure">
@@ -156,17 +156,17 @@
 
         <div class="act-prose">
           <h3>We went in to validate a solution. We came out with a different problem.</h3>
-          <p>We spoke with several companies — including the original one with 300 services — to understand how they actually worked, what files they had access to, and what kind of solution would genuinely reduce their effort.</p>
+          <p>We spoke with several companies (including the original one with 300 services) to understand how they actually worked, what files they had access to, and what kind of solution would genuinely reduce their effort.</p>
 
           <p>Two things came out of those conversations.</p>
 
           <h4>The segment split</h4>
-          <p>Large companies (300+ services) were willing to download a template, fill it in, and upload it — once. They understood the upfront effort as a one-time cost. Medium companies (around 50 services) weren't interested in managing a file at all. They preferred to do it manually, as long as they could do it in one flow instead of fifty.</p>
+          <p>Large companies (300+ services) were willing to download a template, fill it in, and upload it. Once. They understood the upfront effort as a one-time cost. Medium companies (around 50 services) weren't interested in managing a file at all. They preferred to do it manually, as long as they could do it in one flow instead of fifty.</p>
           <p>That confirmed the dual-track approach: two different solutions for two different segments, complementary not competing.</p>
 
           <h4>The insight nobody expected</h4>
           <p>During the conversations, we discovered that <em>most users didn't know that saving a service as a favourite meant it would appear automatically on their payment calendar every month.</em> They thought they had to search for and load every service from scratch, every single month.</p>
-          <p>For a company paying 300 services, that wasn't just a usability problem — it was the reason they hadn't adopted Interbanking in the first place. They were mentally pricing in a 300-service manual load every month. When we explained that the load happened once and the calendar handled the rest, the reaction was immediate: <em>"If that's how it works, I'll fill in your template right now."</em></p>
+          <p>For a company paying 300 services, that wasn't just a usability problem. It was the reason they hadn't adopted Interbanking in the first place. They were mentally pricing in a 300-service manual load every month. When we explained that the load happened once and the calendar handled the rest, the reaction was immediate: <em>"If that's how it works, I'll fill in your template right now."</em></p>
           <p><strong>The feature that unlocked adoption already existed. Nobody knew it was there.</strong></p>
 
           <!-- Two-segment split -->
@@ -175,13 +175,13 @@
               <div class="ab__card">
                 <div class="meta-label">Segment A</div>
                 <div class="name" style="margin-top:12px"><em>Large</em> companies (300+)</div>
-                <div class="why" style="margin-top: 16px">Willing to download a template, fill it in, upload — <strong>once</strong>. Treats upfront effort as a one-time cost.</div>
+                <div class="why" style="margin-top: 16px">Willing to download a template, fill it in, upload. <strong>Once</strong>. Treats upfront effort as a one-time cost.</div>
                 <div class="verdict" style="margin-top: 20px;color: var(--mahogany)">→ File upload (Phase 2)</div>
               </div>
               <div class="ab__card">
                 <div class="meta-label">Segment B</div>
                 <div class="name" style="margin-top:12px"><em>Medium</em> companies (~50)</div>
-                <div class="why" style="margin-top: 16px">Not interested in managing a file. Prefers manual loading — <strong>but in one flow, not fifty</strong>.</div>
+                <div class="why" style="margin-top: 16px">Not interested in managing a file. Prefers manual loading, <strong>but in one flow, not fifty</strong>.</div>
                 <div class="verdict" style="margin-top: 20px;color: var(--mahogany)">→ Manual bulk (Phase 1)</div>
               </div>
             </div>
@@ -220,8 +220,8 @@
           <h3>Manual bulk first. Favourites visibility everywhere.</h3>
 
           <h4>Manual bulk flow</h4>
-          <p>The core change was letting users search and add multiple services — across multiple companies — in a single session. Instead of repeating the full flow fifty times, a user could build a complete payment batch, select invoices across all loaded services, and prepare the payment in one go.</p>
-          <p>The complexity was in the details: how favouriting logic worked when multiple invoices were selected at once, how the review table communicated what was selected, and how to handle the authorization flow downstream — where in enterprise companies, preparing, authorizing, and sending are separate roles with separate permissions.</p>
+          <p>The core change was letting users search and add multiple services, across multiple companies, in a single session. Instead of repeating the full flow fifty times, a user could build a complete payment batch, select invoices across all loaded services, and prepare the payment in one go.</p>
+          <p>The complexity was in the details: how favouriting logic worked when multiple invoices were selected at once, how the review table communicated what was selected, and how to handle the authorization flow downstream, where in enterprise companies, preparing, authorizing, and sending are separate roles with separate permissions.</p>
           <p>We ran usability tests focused on flow comprehension, the multi-service summary, and the updated favouriting logic. Edge cases around the review step were caught and resolved before handoff.</p>
 
           <!-- KLM analysis -->
@@ -243,7 +243,7 @@
             <div class="fig-caption"><span class="num">Fig 04</span><span>KLM analysis · cognitive walkthrough estimating task completion.</span></div>
           </div>
 
-          <p>To demonstrate impact before the feature reached full production, I applied <strong>KLM analysis</strong> — a cognitive walkthrough method that estimates task completion time based on individual interaction steps. Modelling the old flow against the new one for a 50-service payment batch: <em>from approximately 40 minutes of repetitive one-by-one operations to under 5 minutes in the redesigned bulk flow.</em> The analysis became a reusable methodology reference shared across other verticals in the platform.</p>
+          <p>To demonstrate impact before the feature reached full production, I applied <strong>KLM analysis</strong>, a cognitive walkthrough method that estimates task completion time based on individual interaction steps. Modelling the old flow against the new one for a 50-service payment batch: <em>from approximately 40 minutes of repetitive one-by-one operations to under 5 minutes in the redesigned bulk flow.</em> The analysis became a reusable methodology reference shared across other verticals in the platform.</p>
 
           <!-- Bulk flow mockups -->
           <div class="figure">
@@ -268,7 +268,7 @@
           </div>
 
           <h4>Favourites visibility initiative</h4>
-          <p>The discovery about "save as favourite" became a separate workstream. We designed educational wizards and contextual messages to surface the feature for new users — explaining clearly that loading a service once saves it for future months. These were implemented in both the payments sub-home and the main Interbanking dashboard, targeted at users who hadn't yet engaged with the feature. The initiative drove more traffic to the payments vertical.</p>
+          <p>The discovery about "save as favourite" became a separate workstream. We designed educational wizards and contextual messages to surface the feature for new users, explaining clearly that loading a service once saves it for future months. These were implemented in both the payments sub-home and the main Interbanking dashboard, targeted at users who hadn't yet engaged with the feature. The initiative drove more traffic to the payments vertical.</p>
           <p>A file upload option using a downloadable template is also in progress for large-company use cases.</p>
 
           <div class="figure">
@@ -286,7 +286,7 @@
 
           <h3>The result</h3>
           <div class="result" style="font-weight: 400">50 services: 40 min → <em style="color: rgb(255, 255, 255)">&lt; 5 min</em></div>
-          <p>At 300 services, the reduction compounds further. The manual bulk flow is in production. Because the platform is mid-migration to a new architecture, rollout is currently limited to users on the updated version — full adoption metrics will consolidate as the migration completes. The expected impact is direct: utility payments are one of the highest-revenue operations on the platform. <em>Reducing friction at this scale drives adoption, and adoption drives revenue.</em></p>
+          <p>At 300 services, the reduction compounds further. The manual bulk flow is in production. Because the platform is mid-migration to a new architecture, rollout is currently limited to users on the updated version. Full adoption metrics will consolidate as the migration completes. The expected impact is direct: utility payments are one of the highest-revenue operations on the platform. <em>Reducing friction at this scale drives adoption, and adoption drives revenue.</em></p>
         </div>
       </section>
 
@@ -297,10 +297,10 @@
 
         <div class="act-prose">
           <h3 class="as-h4">Questioning the solution before building it is part of the design work.</h3>
-          <p>The brief said "file upload." The constraints said the algorithm would be brittle and high-risk. The research said most users didn't need it — they needed something simpler. <em>Delivering the brief as received would have taken longer and solved less.</em></p>
+          <p>The brief said "file upload." The constraints said the algorithm would be brittle and high-risk. The research said most users didn't need it. They needed something simpler. <em>Delivering the brief as received would have taken longer and solved less.</em></p>
 
-          <h3 class="as-h4">Hidden value is still value — it just needs to be visible.</h3>
-          <p>The most impactful discovery in this project wasn't something we designed. It was a feature that already existed, working correctly, completely unknown to the users who needed it most. Sometimes the right research question isn't <em>"what should we build?"</em> — it's <em>"what do users not know we already built?"</em></p>
+          <h3 class="as-h4">Hidden value is still value. It just needs to be visible.</h3>
+          <p>The most impactful discovery in this project wasn't something we designed. It was a feature that already existed, working correctly, completely unknown to the users who needed it most. Sometimes the right research question isn't <em>"what should we build?"</em>, it's <em>"what do users not know we already built?"</em></p>
         </div>
       </section>
     </article>
@@ -344,7 +344,7 @@
       </div>
     </div>
     <div class="footer-meta">
-      <div>© Melanie Bello — 2026</div>
+      <div>© Melanie Bello 2026</div>
       <div style="display:flex;gap:24px">
         <a href="https://www.linkedin.com/in/melaniebello/" target="_blank" rel="noopener" class="link-arrow">LinkedIn ↗</a>
         <a href="assets/Melanie_Bello_CV.pdf" target="_blank" rel="noopener" download class="link-arrow">CV ↓</a>

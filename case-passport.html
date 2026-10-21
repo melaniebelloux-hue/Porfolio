@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Designing inside someone else's system — Melanie Bello</title>
+<title>Designing inside someone else's system · Melanie Bello</title>
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPNeueMontreal-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/otf" href="assets/fonts/PPEditorialNew-Regular.otf" crossorigin />
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
@@ -261,7 +261,7 @@
   <section class="case-hero reveal-stagger" data-screen-label="Passport — Hero">
     <div class="eyebrow">— Case 03 <span class="read-time">· 6 min read</span></div>
     <h1>Designing inside someone <em>else's</em> system</h1>
-    <p class="lede">A private community platform for Fortune 500 climate signatories — built on vendor software we didn't control, for a client that expected Amazon-level polish.</p>
+    <p class="lede">A private community platform for Fortune 500 climate signatories, built on vendor software we didn't control, for a client that expected Amazon-level polish.</p>
   </section>
   <!-- HERO IMAGE -->
   <figure class="figure reveal" style="margin-top: clamp(32px, 5vw, 56px)">
@@ -327,8 +327,8 @@
       <!-- CONTEXT -->
       <section id="context" class="reveal">
         <div class="meta-label" style="color:var(--accent); margin-bottom: 16px">— Context</div>
-        <p>The Climate Pledge is an Amazon-led initiative asking large companies to commit to net-zero carbon by 2040 — ten years ahead of the Paris Agreement. <strong>Passport</strong> was TCP's private community platform for those signatories: a space to interact, share progress, and collaborate on joint climate action.</p>
-        <p>The platform ran on Axero — a third-party enterprise social tool we inherited, not chose. Our job was to make it feel like TCP built it themselves, while working within what the system would allow.</p>
+        <p>The Climate Pledge is an Amazon-led initiative asking large companies to commit to net-zero carbon by 2040, ten years ahead of the Paris Agreement. <strong>Passport</strong> was TCP's private community platform for those signatories: a space to interact, share progress, and collaborate on joint climate action.</p>
+        <p>The platform ran on Axero, a third-party enterprise social tool we inherited, not chose. Our job was to make it feel like TCP built it themselves, while working within what the system would allow.</p>
 
         <!-- Quick stat row -->
         <div class="stats">
@@ -354,11 +354,11 @@
 
         <div class="act-prose">
           <h3>The platform was live but underperforming. We didn't touch a single screen until we knew exactly what was wrong.</h3>
-          <p>Before any new design, we ran a full accessibility audit against <strong>WCAG 2.2 AA</strong> across two production templates — mapping every issue by severity and WCAG criterion.</p>
+          <p>Before any new design, we ran a full accessibility audit against <strong>WCAG 2.2 AA</strong> across two production templates, mapping every issue by severity and WCAG criterion.</p>
 
           <!-- Audit overview image -->
           <div class="figure">
-            <img src="assets/passport-accessibility-audit.jpg" alt="Full accessibility audit · two production screens annotated with 16 WCAG 2.2 AA issues — each labelled with its conformity criterion, severity, and concrete fix recommendation." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
+            <img src="assets/passport-accessibility-audit.jpg" alt="Full accessibility audit · two production screens annotated with 16 WCAG 2.2 AA issues, each labelled with its conformity criterion, severity, and concrete fix recommendation." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
             <div class="fig-caption"><span class="num">Fig 02</span><span>WCAG 2.2 audit.</span></div>
           </div>
 
@@ -366,17 +366,17 @@
 
           <p style="margin-top: 28px">Each issue had a specific conformity criterion, a severity level, and a concrete fix recommendation. That document became the baseline for every conversation with Teleion: not <em>"there are accessibility problems"</em> but <em>"SC 1.4.3 fails here, the fix is this, it needs to resolve before we design on top of it."</em></p>
 
-          <p>In the US, WCAG compliance carries legal liability under the ADA. For an Amazon initiative, zero tolerance wasn't a preference — it was a requirement. So we integrated accessibility analysis into the workflow from that point on: every new component went through contrast checks, focus state review, screen reader label verification, and keyboard navigability before handoff. <strong>Not as a final check — as part of the design.</strong></p>
+          <p>In the US, WCAG compliance carries legal liability under the ADA. For an Amazon initiative, zero tolerance wasn't a preference. It was a requirement. So we integrated accessibility analysis into the workflow from that point on: every new component went through contrast checks, focus state review, screen reader label verification, and keyboard navigability before handoff. <strong>Not as a final check, but as part of the design.</strong></p>
 
           <div class="audit-count">
             <div class="num">16</div>
             <div class="copy">
               <span class="label">— Issues mapped before design started</span>
-              <strong>Some critical — blocking users with assistive technology entirely.</strong> Each one resolved before any new screen was drawn on top of it.
+              <strong>Some critical, blocking users with assistive technology entirely.</strong> Each one resolved before any new screen was drawn on top of it.
             </div>
           </div>
 
-          <p style="margin-top: 32px">We ran the same audit methodology on the navigation — mapping the full sitemap to identify where the structure was failing users.</p>
+          <p style="margin-top: 32px">We ran the same audit methodology on the navigation, mapping the full sitemap to identify where the structure was failing users.</p>
 
           <div class="figure">
             <img src="assets/passport-sitemap-audit.jpg" alt="Sitemap audit in Figma · the full Passport architecture with magenta annotation nodes distributed across nodes that fail navigation, hierarchy, or wayfinding heuristics." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" />
@@ -397,7 +397,7 @@
           <p>The homepage used a left navigation that competed with the primary nav, hiding content instead of surfacing it. Important sections weren't visible at first glance.</p>
 
           <h4>No orientation.</h4>
-          <p>Active states never updated as users moved through sections. Breadcrumbs existed but were broken — linking to wrong pages, showing incorrect paths, or leading to dead ends with no way back.</p>
+          <p>Active states never updated as users moved through sections. Breadcrumbs existed but were broken: linking to wrong pages, showing incorrect paths, or leading to dead ends with no way back.</p>
 
           <h4>No consistent user paths.</h4>
           <p>Cross-linking produced unexpected results. Search returned results without context for where they lived in the site.</p>
@@ -416,7 +416,7 @@
             <img src="assets/passport-john-journey-2.jpg" alt="John's second attempt · annotated walkthrough of forums → value chain decarbonization → activating SME suppliers, with breadcrumb failures, left-nav inconsistency, and missing footer surfaced across each screen." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
           </div>
 
-          <p style="margin-top: 32px">The behavioral data confirmed it. The most-used actions were <em>login</em>, <em>view</em>, and <em>update profile</em> — passive behaviors. <em>Start a discussion</em>, <em>explore forums</em>, <em>post content</em>: barely used. <strong>The navigation was actively suppressing the community behaviors the platform existed to create.</strong></p>
+          <p style="margin-top: 32px">The behavioral data confirmed it. The most-used actions were <em>login</em>, <em>view</em>, and <em>update profile</em>: passive behaviors. <em>Start a discussion</em>, <em>explore forums</em>, <em>post content</em>: barely used. <strong>The navigation was actively suppressing the community behaviors the platform existed to create.</strong></p>
         </div>
       </section>
     </article>
@@ -447,13 +447,13 @@
         <h2 class="act__title">Designing within <em>constraints</em></h2>
 
         <div class="act-prose">
-          <h3>A two-layer working process — async on the technical reality, fortnightly on the strategic one.</h3>
+          <h3>A two-layer working process: async on the technical reality, fortnightly on the strategic one.</h3>
 
           <h4>Asynchronous</h4>
-          <p>Continuous audits submitted to Teleion. Each item came back as <em>yes</em>, <em>no</em>, or <em>partial</em> — possible with workarounds, possible with custom dev, or hardcoded and untouchable.</p>
+          <p>Continuous audits submitted to Teleion. Each item came back as <em>yes</em>, <em>no</em>, or <em>partial</em>: possible with workarounds, possible with custom dev, or hardcoded and untouchable.</p>
 
           <h4>Fortnightly</h4>
-          <p>A meeting with all four parties — MediaMonks, Teleion, Axero, TCP — to make constraints visible to the client. If something couldn't be done, Amazon needed to know so they could decide whether to push the vendor or accept the limitation.</p>
+          <p>A meeting with all four parties (MediaMonks, Teleion, Axero, TCP) to make constraints visible to the client. If something couldn't be done, Amazon needed to know so they could decide whether to push the vendor or accept the limitation.</p>
 
           <h4>The navigation restructure</h4>
           <p>We reorganized the primary nav into <strong>six sections</strong> with explicit hierarchy, content mapping, and redirect logic. Subtractive design where it mattered: breadcrumbs were removed entirely. They weren't working and Axero's constraints made them unreliable to fix. We designed the hierarchy to be clear enough that users didn't need them.</p>
@@ -463,7 +463,7 @@
             <div class="fig-caption"><span class="num">Fig 07</span><span>Primary navigation proposal · six pillars, with hierarchy and redirect logic documented per section.</span></div>
           </div>
 
-          <p>The <em>secondary</em> navigation was designed in two role states — admin and non-admin — because the platform needed to surface different actions for each without adding navigation complexity.</p>
+          <p>The <em>secondary</em> navigation was designed in two role states (admin and non-admin) because the platform needed to surface different actions for each without adding navigation complexity.</p>
 
           <div class="figure">
             <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px;">
@@ -479,7 +479,7 @@
           </div>
 
           <h4>Component documentation</h4>
-          <p>The same principle of precision applied to handoff. With three external teams involved, any ambiguity became an incorrect implementation that took weeks to correct. Every component delivered to Teleion included the full spec — description, elements, behaviors per breakpoint, motion references, and all states and variants for desktop and mobile.</p>
+          <p>The same principle of precision applied to handoff. With three external teams involved, any ambiguity became an incorrect implementation that took weeks to correct. Every component delivered to Teleion included the full spec: description, elements, behaviors per breakpoint, motion references, and all states and variants for desktop and mobile.</p>
 
           <div class="figure">
             <img src="assets/passport-component-description.jpg" alt="C-43 Latest Stories · Specs page · description, admin permissions, variants & states list, and behavior copy per variant for both desktop and mobile/tablet." style="display:block; width:100%; height:auto; border-radius: 4px; background: var(--bg);" loading="lazy" />
@@ -496,7 +496,7 @@
             <div class="fig-caption"><span class="num">Fig 11</span><span>Motion references · hover state described step-by-step, with duration (800ms) and easing (0.6, 0, 0.2, 1) specified.</span></div>
           </div>
 
-          <p style="margin-top: 28px">The level of specificity wasn't overhead — it was the only way to get consistent results from external teams with no context on TCP's standards.</p>
+          <p style="margin-top: 28px">The level of specificity wasn't overhead. It was the only way to get consistent results from external teams with no context on TCP's standards.</p>
         </div>
       </section>
 
@@ -551,10 +551,10 @@
 
         <div class="act-prose">
           <h3 class="as-h4">Accessibility is a design constraint, not a QA step.</h3>
-          <p>Running WCAG analysis before designing — not after — meant compliance was structural. <em>When legal stakes are real, retrofitting isn't an option.</em></p>
+          <p>Running WCAG analysis before designing, not after, meant compliance was structural. <em>When legal stakes are real, retrofitting isn't an option.</em></p>
 
           <h3 class="as-h4">Documentation is design when you don't control implementation.</h3>
-          <p>The level of specificity required wasn't overhead — it was the only way to get consistent results from external teams with no context on TCP's standards.</p>
+          <p>The level of specificity required wasn't overhead. It was the only way to get consistent results from external teams with no context on TCP's standards.</p>
 
           <h3 class="as-h4">Sometimes the right call is to remove, not fix.</h3>
           <p>Breadcrumbs that misdirect users are worse than no breadcrumbs. <em>Designing clearly enough that orientation cues become unnecessary is a harder problem than patching what's broken.</em></p>
@@ -601,7 +601,7 @@
       </div>
     </div>
     <div class="footer-meta">
-      <div>© Melanie Bello — 2026</div>
+      <div>© Melanie Bello 2026</div>
       <div style="display:flex;gap:24px">
         <a href="https://www.linkedin.com/in/melaniebello/" target="_blank" rel="noopener" class="link-arrow">LinkedIn ↗</a>
         <a href="assets/Melanie_Bello_CV.pdf" target="_blank" rel="noopener" download class="link-arrow">CV ↓</a>
