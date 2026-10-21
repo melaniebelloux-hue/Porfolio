@@ -1718,18 +1718,3 @@ html, body { overflow-x: clip; }
     outline-offset: 3px;
   }
 }
-
-/* ---- Monogram section mark ----
-   Section markers carry the MB monogram instead of a dash and number.
-   The PNG is used as a mask so the mark takes the label's own color
-   (ink on light sections, the light tint on dark ones). */
-.eyebrow--mark::before {
-  content: "";
-  display: block;
-  width: calc(clamp(30px, 2.6vw, 40px) * 177 / 99);
-  height: clamp(30px, 2.6vw, 40px);
-  margin-bottom: 14px;
-  background-color: currentColor;
-  -webkit-mask: url("assets/mb-logo.png") left center / contain no-repeat;
-          mask: url("assets/mb-logo.png") left center / contain no-repeat;
-}
