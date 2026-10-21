@@ -32,8 +32,8 @@
   }
   .wcag-table__row:last-child { border-bottom: 0; }
   .wcag-table__row.wcag-table__head {
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--mute);
     border-bottom: 1px solid var(--ink);
@@ -43,8 +43,8 @@
   .wcag-table__fail { color: var(--accent); }
   .wcag-table__sev {
     text-align: right;
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
   }
   .wcag-table__sev--crit { color: var(--accent); }
@@ -79,8 +79,8 @@
   }
   .journey__role {
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--mute);
   }
@@ -97,8 +97,8 @@
   }
   .journey__step .num {
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     color: var(--mute);
     padding-top: 4px;
   }
@@ -110,8 +110,8 @@
   .journey__step .what em { font-style: italic; }
   .journey__step .verdict {
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--accent);
     white-space: nowrap;
@@ -147,8 +147,8 @@
   .audit-count .copy strong { color: var(--ink); }
   .audit-count .copy .label {
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--mute);
     display: block;
@@ -171,8 +171,8 @@
   .spec-strip__cell:last-child { border-right: 0; }
   .spec-strip__cell .label {
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--mute);
   }
@@ -216,8 +216,8 @@
   .result-metrics__cell .l {
     margin-top: 12px;
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
+    font-size: var(--label-size);
+    letter-spacing: var(--label-track);
     text-transform: uppercase;
     color: var(--mute);
     line-height: 1.4;
@@ -521,7 +521,7 @@
             </div>
           </div>
 
-          <h4>Launch metrics</h4>
+          <h3 class="as-h4">Launch metrics</h3>
           <div class="result-metrics">
             <div class="result-metrics__cell">
               <div class="v" style="font-weight: 400"><em>417</em></div>
@@ -550,13 +550,13 @@
         <h2 class="act__title">What I <em>learned</em></h2>
 
         <div class="act-prose">
-          <h4>Accessibility is a design constraint, not a QA step.</h4>
+          <h3 class="as-h4">Accessibility is a design constraint, not a QA step.</h3>
           <p>Running WCAG analysis before designing — not after — meant compliance was structural. <em>When legal stakes are real, retrofitting isn't an option.</em></p>
 
-          <h4>Documentation is design when you don't control implementation.</h4>
+          <h3 class="as-h4">Documentation is design when you don't control implementation.</h3>
           <p>The level of specificity required wasn't overhead — it was the only way to get consistent results from external teams with no context on TCP's standards.</p>
 
-          <h4>Sometimes the right call is to remove, not fix.</h4>
+          <h3 class="as-h4">Sometimes the right call is to remove, not fix.</h3>
           <p>Breadcrumbs that misdirect users are worse than no breadcrumbs. <em>Designing clearly enough that orientation cues become unnecessary is a harder problem than patching what's broken.</em></p>
         </div>
       </section>

@@ -132,6 +132,9 @@
 }
 
 :root {
+  /* Label role: mono, uppercase metadata. One size, one tracking. */
+  --label-size: 12px;
+  --label-track: 0.1em;
   --bg: #ede7d9;
   --bg-2: #e6dfcd;
   --paper: #f3eee2;
@@ -201,8 +204,8 @@ a { color: inherit; text-decoration: none; }
 .eyebrow,
 .meta-label {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin-bottom: clamp(20px, 2vw, 32px);
@@ -239,8 +242,8 @@ a { color: inherit; text-decoration: none; }
 .case-row__tag {
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 
@@ -280,8 +283,8 @@ a { color: inherit; text-decoration: none; }
   gap: 10px;
   padding: 0 0 14px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   border-bottom: 1px solid transparent;
@@ -377,9 +380,9 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-brand .nav-brand__name {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--label-size);
   font-weight: 400;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--ink);
   position: relative;
@@ -390,8 +393,8 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   gap: 28px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -401,8 +404,8 @@ a { color: inherit; text-decoration: none; }
 
 .nav-status {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   display: flex;
@@ -622,8 +625,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   padding-top: 32px;
   border-top: 1px solid var(--rule);
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -635,8 +638,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   align-items: center;
   gap: 8px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--ink);
   transition: gap .2s;
@@ -652,8 +655,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .tag {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--ink-2);
   padding: 6px 10px;
@@ -721,8 +724,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 
 .placeholder__label {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-align: center;
   padding: 12px 18px;
@@ -745,25 +748,27 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   bottom: 10px;
   right: 12px;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   opacity: 0.65;
 }
 
 .fig-caption {
   margin-top: 14px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--mute);
   display: flex;
   gap: 16px;
   align-items: baseline;
 }
 .fig-caption .num {
+  font-family: var(--mono);
+  font-size: var(--label-size);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--label-track);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -789,8 +794,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .pullquote__caption {
   margin-top: 20px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--sand);
 }
@@ -813,8 +818,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .sec-head__num {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -858,7 +863,9 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   max-width: 30ch;
 }
 .prose h3 em { font-style: italic; }
-.prose h4 {
+.prose h4,
+.prose h3.as-h4,
+h3.as-h4 {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 20px;
@@ -915,8 +922,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .case-meta dt {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin-bottom: 8px;
@@ -1002,15 +1009,15 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .case-toc__label {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin-bottom: 8px;
 }
 .case-toc a {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--label-size);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
@@ -1033,8 +1040,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .act:first-child { border-top: 0; }
 .act__num {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: clamp(20px, 2vw, 32px);
@@ -1172,8 +1179,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .timeline__node:last-child::before { background: var(--accent); width: 13px; height: 13px; top: 18px; }
 .timeline__date {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin-bottom: 6px;
@@ -1222,15 +1229,15 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .milestones__step:last-child .ms__label { color: var(--accent); }
 .milestones__num {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   color: var(--mute);
 }
 .milestones__step:last-child .milestones__num { color: rgba(243,238,226,0.6); }
 .ms__label {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mahogany);
 }
@@ -1282,8 +1289,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .ab__card .verdict {
   margin-top: 18px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 .ab__card.bad { background: var(--bg-2); }
@@ -1309,8 +1316,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .klm__col:last-child { border-right: 0; background: var(--ink); color: var(--paper); }
 .klm__col h4 {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin-bottom: 14px;
@@ -1327,8 +1334,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .klm__col .unit {
   margin-top: 6px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -1354,10 +1361,11 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   border: 1px solid var(--rule);
   border-radius: 2px;
 }
-.methods__card h5 {
+.methods__card h5,
+.methods__card .methods__label {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 8px;
@@ -1370,7 +1378,7 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .methods__card .n {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--label-size);
   color: var(--mute);
   margin-top: 8px;
   display: block;
@@ -1399,8 +1407,8 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 .stats__cell .l {
   margin-top: 10px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -1428,7 +1436,7 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   text-wrap: balance;
 }
 .next-case h3 em { font-style: italic; }
-.next-case .arrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; transition: transform 0.3s ease, color 0.3s ease; display: inline-block; }
+.next-case .arrow { font-family: var(--mono); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; transition: transform 0.3s ease, color 0.3s ease; display: inline-block; }
 .next-case .eyebrow { transition: color 0.3s ease; }
 .next-case h3 { transition: color 0.3s ease; }
 .next-case:hover { background: rgba(70, 53, 37, 0.04); }
@@ -1539,7 +1547,7 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
   bottom: 18px;
   z-index: 200;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--label-size);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1566,7 +1574,7 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 }
 .tweaks.open .tweaks__panel { display: flex; }
 .tweaks__row { display: flex; flex-direction: column; gap: 6px; }
-.tweaks__row .lbl { color: var(--mute); font-size: 10px; }
+.tweaks__row .lbl { color: var(--mute); font-size: var(--label-size); }
 .tweaks__seg {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1626,9 +1634,9 @@ body.no-crimson { --accent: var(--mahogany); }
 }
 .tldr-heading {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--label-size);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 16px;
@@ -1649,8 +1657,8 @@ body.no-crimson { --accent: var(--mahogany); }
 }
 .tldr__label {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--mute);
   margin: 0;
