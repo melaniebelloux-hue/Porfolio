@@ -19,8 +19,8 @@
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/PPEditorialNew-Medium.woff" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261202" />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20261202c" />
 <script defer src="site.js?v=1778024644241"></script>
 <style>
   /* Case-specific: WCAG audit table */
@@ -29,6 +29,7 @@
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: 12px;
     color: var(--ink-2);
   }
@@ -44,7 +45,6 @@
   .wcag-table__row.wcag-table__head {
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--mute);
     border-bottom: 1px solid var(--ink);
   }
@@ -55,7 +55,6 @@
     text-align: right;
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
   }
   .wcag-table__sev--crit { color: var(--accent); }
   .wcag-table__sev--high { color: var(--ink); }
@@ -89,9 +88,9 @@
   }
   .journey__role {
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--mute);
   }
   .journey__steps {
@@ -107,6 +106,7 @@
   }
   .journey__step .num {
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
     color: var(--mute);
@@ -120,9 +120,9 @@
   .journey__step .what em { font-style: italic; }
   .journey__step .verdict {
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--accent);
     white-space: nowrap;
     padding-top: 6px;
@@ -157,9 +157,9 @@
   .audit-count .copy strong { color: var(--ink); }
   .audit-count .copy .label {
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--mute);
     display: block;
     margin-bottom: 6px;
@@ -181,9 +181,9 @@
   .spec-strip__cell:last-child { border-right: 0; }
   .spec-strip__cell .label {
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--mute);
   }
   .spec-strip__cell .v {
@@ -226,9 +226,9 @@
   .result-metrics__cell .l {
     margin-top: 12px;
     font-family: var(--label-font);
+    font-weight: var(--label-weight);
     font-size: var(--label-size);
     letter-spacing: var(--label-track);
-    text-transform: uppercase;
     color: var(--mute);
     line-height: 1.4;
   }
