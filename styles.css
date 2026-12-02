@@ -419,7 +419,8 @@ a { color: inherit; text-decoration: none; }
 .case-row:hover .case-row__cta .btn-label { font-weight: 700; }
 /* .btn-label is inline-flex, which blocks the parent's underline from
    reaching the text, so the nav underline is set on the label itself. */
-.nav-links a:hover .btn-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nav-links a:hover .btn-label,
+.case-row:hover .case-row__cta .btn-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .nav-status {
   font-family: var(--label-font);
