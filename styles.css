@@ -1673,5 +1673,6 @@ html, body { overflow-x: clip; }
   border-radius: 2px;
 }
 /* Case rows: keyboard focus mirrors the hover state, plus the ring. */
-.case-row:focus-visible { outline-offset: 0; padding-left: 16px; background: var(--bg-2); }
-.case-row:focus-visible .case-row__title em { color: var(--accent); }
+.case-row:focus-visible { outline-offset: 0; padding-left: 16px; padding-right: 16px; background: var(--bg-2); }
+.case-row:focus-visible .case-row__title em,
+.case-row:focus-visible .case-row__cta { color: var(--accent); }

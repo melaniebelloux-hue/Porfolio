@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261202g" />
+<link rel="stylesheet" href="styles.css?v=20261202h" />
 <script defer src="site.js?v=1778024644241"></script>
 <style>
   /* ---- Home-specific ---- */
@@ -248,11 +248,12 @@
     text-decoration: none;
     color: var(--ink);
     position: relative;
-    transition: padding-left .35s ease, background .35s ease;
+    transition: padding-left .35s ease, padding-right .35s ease, background .35s ease;
   }
   .case-row:last-of-type { border-bottom: 1px solid var(--rule); }
   .case-row:hover {
     padding-left: 16px;
+    padding-right: 16px; /* keeps the CTA arrow inside the cream box when it slides */
     background: var(--bg-2);
   }
   .case-row__num {
@@ -288,7 +289,8 @@
     transition: color .2s;
   }
   .case-row__cta .arrow { display: inline-block; transition: transform .25s ease; }
-  .case-row:hover .case-row__cta .arrow { transform: translateX(8px); color: var(--accent); }
+  .case-row:hover .case-row__cta { color: var(--accent); }
+  .case-row:hover .case-row__cta .arrow { transform: translateX(8px); }
   .case-row__tags {
     grid-column: 2 / 4;
     margin-top: 14px;
