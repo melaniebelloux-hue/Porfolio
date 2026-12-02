@@ -132,10 +132,10 @@
 }
 
 :root {
-  /* Label role: Open Sans Bold, sentence case. One size, one tracking. */
+  /* Label role: Open Sans Medium, sentence case. One size, one tracking. */
   --label-size: 12px;
   --label-track: 0;
-  --label-weight: 700;
+  --label-weight: 500;
   --bg: #ede7d9;
   --bg-2: #e6dfcd;
   --paper: #f3eee2;
