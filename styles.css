@@ -414,13 +414,57 @@ a { color: inherit; text-decoration: none; }
   user-select: none;
   pointer-events: none;
 }
-.nav-links a:hover .btn-label,
-.link-arrow:hover .btn-label,
-.case-row:hover .case-row__cta .btn-label { font-weight: 700; }
+.nav-links a:hover .btn-label { font-weight: 700; }
 /* .btn-label is inline-flex, which blocks the parent's underline from
-   reaching the text, so the nav underline is set on the label itself. */
-.nav-links a:hover .btn-label,
-.case-row:hover .case-row__cta .btn-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+   reaching the text, so the underline is set on the label itself. */
+.nav-links a:hover .btn-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ---- CTA pattern (one for the whole site) ----
+   Default: Open Sans Medium, ink, no underline.
+   Hover: accent color, label bold + underline, arrow nudges toward its direction.
+   .cta--lg is the larger size for hero / footer CTAs. Arrows are inline SVG
+   from one icon set (.icon), never text glyphs. */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--label-font);
+  font-weight: var(--label-weight);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-track);
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s;
+}
+.cta--lg { font-size: clamp(20px, 2vw, 26px); gap: 12px; }
+.cta .arr { display: inline-flex; transition: transform .25s ease; }
+.cta:hover,
+.case-row:hover .cta,
+.case-row:focus-visible .cta,
+.next-case:hover .cta { color: var(--accent); }
+.cta:hover .btn-label,
+.case-row:hover .cta .btn-label,
+.next-case:hover .cta .btn-label {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.cta:hover .arr--right,
+.case-row:hover .cta .arr--right,
+.next-case:hover .cta .arr--right { transform: translateX(6px); }
+.cta:hover .arr--up-right { transform: translate(3px, -3px); }
+.cta:hover .arr--down { transform: translateY(4px); }
 
 .nav-status {
   font-family: var(--label-font);
@@ -581,54 +625,14 @@ a { color: inherit; text-decoration: none; }
 .footer-sub {
   max-width: 56ch;
 }
-.footer-cta {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 14px;
-  font-family: var(--serif);
-  font-size: clamp(28px, 3.4vw, 44px);
-  font-weight: 380;
-  letter-spacing: -0.01em;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 8px;
-  transition: gap .25s ease, color .2s, border-color .2s;
-}
-.footer-cta:hover { gap: 22px; color: var(--accent); border-color: var(--accent); }
 
-.hero-view-work {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  transition: color .2s ease, gap .25s ease;
-}
-.hero-view-work .arr { display: inline-block; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.hero-view-work:hover { color: var(--accent); gap: 14px; }
-.hero-view-work:hover .arr { transform: translateY(4px); }
 
 .footer-socials {
   margin-top: clamp(56px, 6vw, 88px);
   display: flex;
   flex-wrap: wrap;
   gap: clamp(24px, 4vw, 56px);
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 380;
-  letter-spacing: -0.005em;
 }
-.footer-socials a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  color: var(--ink);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 6px;
-  transition: color .2s, border-color .2s, gap .25s ease;
-}
-.footer-socials a .arr { font-family: var(--label-font);
-  font-weight: var(--label-weight); font-size: 0.7em; transition: transform .25s ease; display: inline-block; }
-.footer-socials a:hover { color: var(--accent); border-color: var(--accent); gap: 14px; }
-body.case-page .footer-socials a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.footer-socials a:hover .arr { transform: translate(2px, -2px); }
 
 @media (max-width: 720px) {
   .footer-socials { flex-direction: column; gap: 18px; }
@@ -654,18 +658,6 @@ body.case-page .footer-socials a:hover { text-decoration: underline; text-underl
 
 /* ---- Buttons / inline links ---- */
 
-.link-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--label-font);
-  font-weight: var(--label-weight);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-track);
-  color: var(--ink);
-  transition: gap .2s;
-}
-.link-arrow:hover { gap: 14px; color: var(--accent); }
 
 /* ---- Tags / chips ---- */
 
@@ -1431,12 +1423,9 @@ h3.as-h4 {
   text-wrap: balance;
 }
 .next-case h3 em { font-style: italic; }
-.next-case .arrow { font-family: var(--label-font);
-  font-weight: var(--label-weight); font-size: var(--label-size); letter-spacing: var(--label-track); transition: transform 0.3s ease, color 0.3s ease; display: inline-block; }
 .next-case .eyebrow { transition: color 0.3s ease; }
 .next-case h3 { transition: color 0.3s ease; }
 .next-case:hover { background: rgba(70, 53, 37, 0.04); }
-.next-case:hover .arrow { transform: translateX(8px); color: var(--accent); }
 .next-case:hover h3 { color: var(--accent); }
 .next-case:hover .eyebrow { color: var(--ink); }
 @media (max-width: 1024px) { .next-case { grid-template-columns: 1fr; } }
@@ -1674,5 +1663,4 @@ html, body { overflow-x: clip; }
 }
 /* Case rows: keyboard focus mirrors the hover state, plus the ring. */
 .case-row:focus-visible { outline-offset: 0; padding-left: 16px; padding-right: 16px; background: var(--bg-2); }
-.case-row:focus-visible .case-row__title em,
-.case-row:focus-visible .case-row__cta { color: var(--accent); }
+.case-row:focus-visible .case-row__title em { color: var(--accent); }
